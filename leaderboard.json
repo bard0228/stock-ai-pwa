@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T21:42:15+00:00",
+  "updated_at": "2026-12-04T11:10:35+00:00",
   "markets": {
     "TW": {
       "trade_date": "2026-12-03",
@@ -142,8 +142,8 @@
     "US": {
       "trade_date": "2026-12-03",
       "universe_total": 168,
-      "eligible_count": 168,
-      "updated_at": "2026-12-03T21:42:15+00:00",
+      "eligible_count": 167,
+      "updated_at": "2026-12-04T11:10:35+00:00",
       "top10": [
         {
           "rank": 1,
@@ -153,7 +153,7 @@
           "close": 461.91,
           "chg_1d_pct": 14.17,
           "percentile": 100.0,
-          "alpha_score": 1.9638,
+          "alpha_score": 1.9654,
           "roc20_pct": 32.72,
           "roc60_pct": 37.84,
           "is_etf": false
@@ -166,7 +166,7 @@
           "close": 164.58,
           "chg_1d_pct": 11.32,
           "percentile": 99.4,
-          "alpha_score": 1.468,
+          "alpha_score": 1.4528,
           "roc20_pct": 27.2,
           "roc60_pct": 4.68,
           "is_etf": false
@@ -179,7 +179,7 @@
           "close": 271.62,
           "chg_1d_pct": 13.53,
           "percentile": 98.8,
-          "alpha_score": 1.2458,
+          "alpha_score": 1.2473,
           "roc20_pct": 12.71,
           "roc60_pct": 30.71,
           "is_etf": false
@@ -192,7 +192,7 @@
           "close": 274.67,
           "chg_1d_pct": 8.71,
           "percentile": 98.2,
-          "alpha_score": 1.22,
+          "alpha_score": 1.2154,
           "roc20_pct": 8.75,
           "roc60_pct": 15.27,
           "is_etf": false
@@ -205,7 +205,7 @@
           "close": 400.83,
           "chg_1d_pct": -5.1,
           "percentile": 97.6,
-          "alpha_score": 1.0236,
+          "alpha_score": 1.0177,
           "roc20_pct": 47.5,
           "roc60_pct": 31.39,
           "is_etf": false
@@ -218,7 +218,7 @@
           "close": 129.95,
           "chg_1d_pct": -1.07,
           "percentile": 97.0,
-          "alpha_score": 0.9717,
+          "alpha_score": 0.9714,
           "roc20_pct": 9.25,
           "roc60_pct": 24.74,
           "is_etf": false
@@ -231,7 +231,7 @@
           "close": 175.15,
           "chg_1d_pct": 0.48,
           "percentile": 96.4,
-          "alpha_score": 0.9215,
+          "alpha_score": 0.9412,
           "roc20_pct": 4.68,
           "roc60_pct": 23.6,
           "is_etf": false
@@ -244,7 +244,7 @@
           "close": 119.13,
           "chg_1d_pct": 1.16,
           "percentile": 95.8,
-          "alpha_score": 0.7866,
+          "alpha_score": 0.7793,
           "roc20_pct": 5.76,
           "roc60_pct": 21.84,
           "is_etf": false
@@ -257,22 +257,22 @@
           "close": 1001.37,
           "chg_1d_pct": 0.28,
           "percentile": 95.2,
-          "alpha_score": 0.7501,
+          "alpha_score": 0.7499,
           "roc20_pct": 7.71,
           "roc60_pct": 24.11,
           "is_etf": false
         },
         {
           "rank": 10,
-          "code": "NXPI",
-          "yf": "NXPI",
-          "name": "恩智浦 (NXP)",
-          "close": 286.82,
-          "chg_1d_pct": 8.85,
+          "code": "HON",
+          "yf": "HON",
+          "name": "漢威聯合 (Honeywell)",
+          "close": 237.32,
+          "chg_1d_pct": 0.44,
           "percentile": 94.6,
-          "alpha_score": 0.7336,
-          "roc20_pct": 8.23,
-          "roc60_pct": 29.01,
+          "alpha_score": 0.7304,
+          "roc20_pct": 4.2,
+          "roc60_pct": 16.17,
           "is_etf": false
         }
       ]
