@@ -50,7 +50,32 @@ function doGet(e) {
   if (action === 'enqueue' && e.parameter.stock) {
     return _enqueueTask(e.parameter.stock, e.parameter.force_rebuild === 'true');
   }
+  if (action === 'cancel' && e.parameter.id) {
+    return _cancelTask(e.parameter.id);
+  }
   return _jsonResponse({ ok: false, error: 'Unknown action' });
+}
+
+function _cancelTask(taskId) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const qData = _readJsonFile(QUEUE_FILE_ID, { updated_at: new Date().toISOString(), queue: [] });
+    const list = Array.isArray(qData.queue) ? qData.queue : [];
+    let found = false;
+    for (let i = 0; i < list.length; i++) {
+      if (String(list[i].id) === String(taskId) && list[i].status === 'queued') {
+        list[i].status = 'cancelled';
+        found = true;
+      }
+    }
+    qData.queue = list;
+    qData.updated_at = new Date().toISOString();
+    _writeJsonFile(QUEUE_FILE_ID, qData);
+    return _jsonResponse({ ok: true, cancelled: found, id: taskId });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function doPost(e) {

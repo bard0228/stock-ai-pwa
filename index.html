@@ -1327,6 +1327,32 @@
       background: rgba(255, 255, 255, 0.88);
       cursor: pointer;
     }
+    .prefs-notice {
+      display: block;
+      margin: -4px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803d;
+      text-align: center;
+    }
+    .prefs-notice.hidden { display: none; }
+    .bg-task-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-stop-task {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b91c1c;
+      background: rgba(254, 226, 226, 0.85);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      cursor: pointer;
+    }
     #analyzeModal .lg-modal-body {
       display: block;
       max-height: 74dvh;
@@ -1707,6 +1733,7 @@
           <button id="btnSaveAnalyzePrefs" type="button" class="lg-btn btn-save-prefs">
             儲存設定（固定目前模型與檔位）
           </button>
+          <span id="analyzePrefsNotice" class="prefs-notice hidden" role="status">✓ 模型與檔位設定已儲存</span>
 
           <button id="btnSubmitAnalyze" type="button" class="btn-submit-primary" disabled>
             確認送出背景分析（請先完成連線測試）
@@ -3091,12 +3118,15 @@
       if (!modal || !submitBtn) return;
 
       const btnSavePrefs = document.getElementById("btnSaveAnalyzePrefs");
+      const prefsNotice = document.getElementById("analyzePrefsNotice");
       const bgTaskList = document.getElementById("bgTaskList");
       const LS_JOBS_KEY = "stock_ai_active_jobs";
       const LS_GKEY = "stock_ai_gemini_probe_key";
       const LS_PREFS_KEY = "stock_ai_analyze_prefs";
       let analysisReady = false;
       let translateReady = true;
+      let verifiedAnalysisModel = "";
+      let verifiedTranslateModel = "";
 
       if (keyInput) keyInput.value = localStorage.getItem(LS_GKEY) || "";
       if (gasInput) gasInput.value = state.gasUrl || "";
@@ -3114,6 +3144,8 @@
             gasInput.value = p.gas_url;
             state.gasUrl = p.gas_url;
           }
+          verifiedAnalysisModel = p.analysis_verified_model || "";
+          verifiedTranslateModel = p.translate_verified_model || "";
         } catch (_) {}
       }
 
@@ -3124,8 +3156,12 @@
           translate_provider: tpSelect ? tpSelect.value : "openrouter",
           translate_model: tpModelInput ? tpModelInput.value.trim() : "",
           profile: profileSelect ? profileSelect.value : "balanced",
-          gas_url: gasInput ? gasInput.value.trim() : ""
+          gas_url: gasInput ? gasInput.value.trim() : "",
+          analysis_verified_model: analysisReady && apSelect && apSelect.value === "gemini" ? (apModelInput ? apModelInput.value.trim() : "") : verifiedAnalysisModel,
+          translate_verified_model: translateReady && tpSelect && tpSelect.value === "gemini" ? (tpModelInput ? tpModelInput.value.trim() : "") : verifiedTranslateModel
         };
+        verifiedAnalysisModel = prefs.analysis_verified_model;
+        verifiedTranslateModel = prefs.translate_verified_model;
         try {
           localStorage.setItem(LS_PREFS_KEY, JSON.stringify(prefs));
           if (prefs.gas_url) {
@@ -3155,6 +3191,17 @@
         const m = Math.floor(sec / 60);
         const s = sec % 60;
         return m > 0 ? `${m} 分 ${s} 秒` : `${s} 秒`;
+      }
+
+      function stopJobById(jobId) {
+        const jobs = readActiveJobs();
+        const target = jobs.find((j) => String(j.id) === String(jobId));
+        const left = jobs.filter((j) => String(j.id) !== String(jobId));
+        writeActiveJobs(left);
+        if (target && state.gasUrl) {
+          fetch(`${state.gasUrl}?action=cancel&id=${encodeURIComponent(jobId)}`, { cache: "no-store" }).catch(() => {});
+        }
+        showToast(target ? `已停止 ${target.code} 背景分析` : "已停止背景分析");
       }
 
       function renderBgBanner() {
@@ -3195,8 +3242,11 @@
             else if (j.delivered === "local") statusDesc = "僅本機暫存（尚未設定 GAS 網址，不會送往雲端）";
             else if (j.delivered === "gas_error") statusDesc = "GAS 派發失敗（請檢查 GAS 網址）";
             else if (j.delivered === "gas") statusDesc = "已送達 GAS 雲端佇列（待排程執行）";
-            return `<div class="bg-task-item"><span><strong>${escapeHtml(j.code)}</strong> · ${escapeHtml(statusDesc)}</span><span class="num-col tabular-nums">已耗時 ${escapeHtml(elapsed)}</span></div>`;
+            return `<div class="bg-task-item"><span><strong>${escapeHtml(j.code)}</strong> · ${escapeHtml(statusDesc)}</span><div class="bg-task-right"><span class="num-col tabular-nums">已耗時 ${escapeHtml(elapsed)}</span><button type="button" class="btn-stop-task" data-stop-id="${escapeHtml(j.id)}">停止</button></div></div>`;
           }).join("");
+          bgTaskList.querySelectorAll(".btn-stop-task").forEach((btn) => {
+            btn.addEventListener("click", () => stopJobById(btn.getAttribute("data-stop-id")));
+          });
         }
       }
 
@@ -3232,9 +3282,18 @@
           inp.readOnly = false;
           if (!inp.value || inp.value === "openrouter:free") inp.value = "gemini-3.8-flash";
           btn.classList.remove("hidden");
-          st.textContent = "尚未測試連線（需通過才可送出）";
-          st.className = "conn-status wait";
-          if (isAnalysis) analysisReady = false; else translateReady = false;
+          const curModel = inp.value.trim();
+          const hasKey = Boolean(keyInput && keyInput.value.trim());
+          const savedVer = isAnalysis ? verifiedAnalysisModel : verifiedTranslateModel;
+          if (hasKey && savedVer && curModel === savedVer) {
+            st.textContent = `連線成功 ✓ (${curModel}，已記憶驗證)`;
+            st.className = "conn-status ok";
+            if (isAnalysis) analysisReady = true; else translateReady = true;
+          } else {
+            st.textContent = "尚未測試連線（需通過才可送出）";
+            st.className = "conn-status wait";
+            if (isAnalysis) analysisReady = false; else translateReady = false;
+          }
         }
         updateSubmitGate();
       }
@@ -3273,7 +3332,14 @@
           if (res.ok) {
             st.textContent = `連線成功 ✓ (${modelName})`;
             st.className = "conn-status ok";
-            if (isAnalysis) analysisReady = true; else translateReady = true;
+            if (isAnalysis) {
+              analysisReady = true;
+              verifiedAnalysisModel = modelName;
+            } else {
+              translateReady = true;
+              verifiedTranslateModel = modelName;
+            }
+            saveCurrentPrefs();
           } else {
             const errTxt = await res.text().catch(() => "");
             st.textContent = `連線失敗 ✕ (HTTP ${res.status}) ${errTxt.slice(0, 60)}`;
@@ -3293,9 +3359,9 @@
       if (btnOpen) {
         btnOpen.addEventListener("click", () => {
           loadSavedPrefs();
+          if (prefsNotice) prefsNotice.classList.add("hidden");
           syncProviderUI("analysis");
           syncProviderUI("translate");
-          loadSavedPrefs();
           if (typeof modal.showModal === "function") {
             if (!modal.open) modal.showModal();
           } else {
@@ -3312,6 +3378,10 @@
       if (btnSavePrefs) {
         btnSavePrefs.addEventListener("click", () => {
           saveCurrentPrefs();
+          if (prefsNotice) {
+            prefsNotice.textContent = "✓ 模型與檔位設定已儲存";
+            prefsNotice.classList.remove("hidden");
+          }
           showToast("模型與檔位設定已儲存");
         });
       }

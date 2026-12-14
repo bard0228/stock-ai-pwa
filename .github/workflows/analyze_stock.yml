@@ -1,6 +1,8 @@
 name: Stock AI Cloud Analysis Engine
 
 on:
+  schedule:
+    - cron: '*/10 * * * *'
   workflow_dispatch:
     inputs:
       stocks:
