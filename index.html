@@ -1271,24 +1271,24 @@
       gap: 8px;
     }
     .btn-new-analyze {
-      min-height: 40px;
-      padding: 0 14px;
+      min-height: 48px;
+      padding: 0 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink-1);
-      background: rgba(255, 255, 255, 0.56);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
       border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 2px 10px rgba(31, 41, 55, 0.06);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 6px 18px -4px rgba(60, 74, 92, 0.10);
       cursor: pointer;
     }
     .bg-task-banner {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 14px 16px;
       margin-bottom: 14px;
-      border-radius: 18px;
+      border-radius: 20px;
       font-size: 13px;
     }
     .bg-task-banner.hidden { display: none; }
@@ -1301,41 +1301,20 @@
     .bg-task-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     .bg-task-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       font-size: 12px;
       color: var(--ink-1);
     }
-    .btn-save-prefs {
-      width: 100%;
-      min-height: 44px;
-      margin-bottom: 10px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-1);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: rgba(255, 255, 255, 0.88);
-      cursor: pointer;
-    }
-    .prefs-notice {
-      display: block;
-      margin: -4px 0 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #15803d;
-      text-align: center;
-    }
-    .prefs-notice.hidden { display: none; }
     .bg-task-right {
       display: flex;
       align-items: center;
@@ -1343,15 +1322,23 @@
       flex-shrink: 0;
     }
     .btn-stop-task {
-      min-height: 32px;
-      padding: 0 10px;
+      min-height: 36px;
+      padding: 0 12px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      color: #b91c1c;
-      background: rgba(254, 226, 226, 0.85);
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: var(--accent-rose);
+      background: rgba(168, 108, 114, 0.14);
+      border: 1px solid rgba(168, 108, 114, 0.34);
       cursor: pointer;
+    }
+    .lg-modal-surface {
+      width: 100%;
+      padding: 14px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
     #analyzeModal .lg-modal-body {
       display: block;
@@ -1359,11 +1346,25 @@
       overflow-y: auto;
       overflow-x: hidden;
       padding: 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+    }
+    .sr-only-select {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      border: 0;
     }
     .analyze-form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 14px;
       width: 100%;
     }
@@ -1372,20 +1373,20 @@
       font-weight: 700;
       color: var(--ink-2);
     }
-    .analyze-input, .analyze-select {
+    .analyze-input {
       width: 100%;
       min-width: 0;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: rgba(255, 255, 255, 0.78);
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.36);
+      background: rgba(255, 255, 255, 0.72);
       color: var(--ink-1);
       font-size: 14px;
       box-sizing: border-box;
     }
     .analyze-input[readonly] {
-      opacity: 0.75;
+      opacity: 0.72;
       cursor: not-allowed;
     }
     .analyze-row {
@@ -1398,38 +1399,62 @@
       flex: 1;
     }
     .btn-probe {
-      min-height: 44px;
+      min-height: 48px;
       padding: 0 14px;
-      border-radius: 12px;
-      font-size: 12px;
+      border-radius: 16px;
+      font-size: 13px;
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
       color: var(--ink-1);
-      border: 1px solid rgba(148, 163, 184, 0.45);
-      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 4px 12px -4px rgba(60, 74, 92, 0.08);
       cursor: pointer;
     }
     .conn-status {
       font-size: 12px;
       font-weight: 600;
     }
-    .conn-status.ok { color: #15803d; }
-    .conn-status.err { color: #b91c1c; }
-    .conn-status.wait { color: #64748b; }
+    .conn-status.ok { color: var(--accent-sage); }
+    .conn-status.err { color: var(--accent-rose); }
+    .conn-status.wait { color: var(--ink-3); }
+    .btn-save-prefs {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-1);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.74);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 4px 12px -4px rgba(60, 74, 92, 0.08);
+      cursor: pointer;
+    }
+    .prefs-notice {
+      display: block;
+      margin: -2px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-sage);
+      text-align: center;
+    }
+    .prefs-notice.hidden { display: none; }
     .btn-submit-primary {
       width: 100%;
       min-height: 48px;
-      border-radius: 14px;
+      border-radius: 16px;
       font-size: 15px;
       font-weight: 700;
-      border: none;
-      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(92, 115, 140, 0.86);
       color: #ffffff;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.40), 0 10px 24px -6px rgba(92, 115, 140, 0.34);
       cursor: pointer;
     }
     .btn-submit-primary:disabled {
-      opacity: 0.4;
+      opacity: 0.42;
       cursor: not-allowed;
     }
   </style>
@@ -1438,7 +1463,7 @@
   <div class="lg-ambient-bg" aria-hidden="true"></div>
 
   <div id="app-shell">
-    <header class="app-header lg-glass">
+    <header class="app-header lg-optical" data-og="surface">
       <div class="brand-group">
         <div class="brand-icon-frame">
           <img src="./icons/cake-192.png?v=cake7" alt="為你股掌" />
@@ -1447,8 +1472,8 @@
       </div>
 
       <div class="header-actions">
-        <button id="btnOpenAnalyze" type="button" class="lg-btn btn-new-analyze">+ 股票分析</button>
-        <button id="btnSyncNow" type="button" class="lg-btn lg-btn-reset sync-btn" aria-label="同步雲端資料">
+        <button id="btnOpenAnalyze" type="button" class="lg-btn btn-new-analyze" data-lg-press>+ 股票分析</button>
+        <button id="btnSyncNow" type="button" class="lg-btn lg-btn-reset sync-btn" data-lg-press aria-label="同步雲端資料">
           <span id="syncDot" class="sync-dot"></span>
           <span id="syncStatusText">已同步</span>
         </button>
@@ -1456,7 +1481,7 @@
     </header>
 
     <section class="kpi-grid" aria-label="分析統計">
-      <button id="kpiCardTotal" type="button" class="lg-btn kpi-card" aria-pressed="false">
+      <button id="kpiCardTotal" type="button" class="lg-btn kpi-card" data-lg-press aria-pressed="false">
         <span class="kpi-label">本週分析股數</span>
         <div class="kpi-value-row">
           <span id="kpiTotalCount" class="kpi-count num-col tabular-nums">0</span>
@@ -1464,7 +1489,7 @@
         </div>
       </button>
 
-      <button id="kpiCardBull" type="button" class="lg-btn kpi-card" aria-pressed="false">
+      <button id="kpiCardBull" type="button" class="lg-btn kpi-card" data-lg-press aria-pressed="false">
         <span class="kpi-label">偏多 / 買進評級</span>
         <div class="kpi-value-row">
           <span id="kpiBullCount" class="kpi-count num-col tabular-nums tone-sage">0</span>
@@ -1472,7 +1497,7 @@
         </div>
       </button>
 
-      <button id="kpiCardHold" type="button" class="lg-btn kpi-card" aria-pressed="false">
+      <button id="kpiCardHold" type="button" class="lg-btn kpi-card" data-lg-press aria-pressed="false">
         <span class="kpi-label">區間持有 / 觀望</span>
         <div class="kpi-value-row">
           <span id="kpiHoldCount" class="kpi-count num-col tabular-nums tone-ochre">0</span>
@@ -1480,7 +1505,7 @@
         </div>
       </button>
 
-      <button id="kpiCardBear" type="button" class="lg-btn kpi-card" aria-pressed="false">
+      <button id="kpiCardBear" type="button" class="lg-btn kpi-card" data-lg-press aria-pressed="false">
         <span class="kpi-label">減碼 / 風險警示</span>
         <div class="kpi-value-row">
           <span id="kpiBearCount" class="kpi-count num-col tabular-nums tone-rose">0</span>
@@ -1489,15 +1514,15 @@
       </button>
     </section>
 
-    <div id="bgTaskBanner" class="lg-glass bg-task-banner hidden" role="status" aria-live="polite">
+    <div id="bgTaskBanner" class="lg-optical bg-task-banner hidden" data-og="surface" role="status" aria-live="polite">
       <div class="bg-task-head">
-        <span id="bgTaskBannerText">背景分析執行中（可安全切換 App）</span>
-        <button id="btnClearBgTasks" type="button" class="lg-btn btn-probe">清除已完成</button>
+        <span id="bgTaskBannerText">背景分析中</span>
+        <button id="btnClearBgTasks" type="button" class="lg-btn btn-probe" data-lg-press>清除已完成</button>
       </div>
       <div id="bgTaskList" class="bg-task-list"></div>
     </div>
 
-    <section id="mainPanel" class="lg-glass">
+    <section id="mainPanel" class="lg-optical" data-og="surface">
       <div class="toolbar-shell">
         <div class="tab-switch-bar" role="tablist" aria-label="功能切換">
           <button id="tabBtnResults" type="button" role="tab" aria-selected="true" class="lg-btn tab-btn is-active">
@@ -1668,87 +1693,141 @@
   </dialog>
 
   <dialog id="analyzeModal" class="lg-modal" aria-labelledby="analyzeModalTitle">
-    <div class="lg-ice-frame lg-modal-frame">
-      <div class="lg-inner-glass lg-modal-inner">
-        <div class="lg-modal-header">
-          <span id="analyzeModalTitle" class="lg-modal-title">新增背景股票分析</span>
-          <button id="btnCloseAnalyzeModal" type="button" class="lg-btn lg-btn-reset lg-icon-btn" aria-label="關閉分析設定">
-            <svg class="lg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
+    <div id="analyzeModalSurface" class="lg-optical lg-modal-surface" data-og="surface">
+      <div class="lg-modal-header">
+        <span id="analyzeModalTitle" class="lg-modal-title">股票分析設定</span>
+        <button id="btnCloseAnalyzeModal" type="button" class="lg-btn lg-btn-reset lg-icon-btn" data-lg-press aria-label="關閉分析設定">
+          <svg class="lg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lg-modal-body">
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="analyzeStockInput">股票代號</label>
+          <input id="analyzeStockInput" type="text" class="analyze-input" placeholder="0050, 2330, 2308" autocomplete="off" />
         </div>
-        <div class="lg-modal-body" style="padding: 16px;">
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="analyzeStockInput">股票代號（多檔可用逗號分隔，如 0050, 2330, 2308）</label>
-            <input id="analyzeStockInput" type="text" class="analyze-input" placeholder="例如：0050, 2330, 2308" autocomplete="off" />
+
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="analysisProviderSelect">分析模型</label>
+          <select id="analysisProviderSelect" class="sr-only-select" aria-hidden="true" tabindex="-1">
+            <option value="gemini">Gemini API</option>
+            <option value="openrouter">OpenRouter</option>
+          </select>
+          <div id="segAnalysisProvider" class="lg-seg-wrap" style="--seg-count:2" role="tablist" aria-label="分析模型供應商">
+            <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 2)"></div>
+            <button type="button" class="lg-seg-btn is-active" data-val="gemini">Gemini API</button>
+            <button type="button" class="lg-seg-btn" data-val="openrouter">OpenRouter :free</button>
           </div>
-
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="analysisProviderSelect">分析模型（T-K-Q 多角色辯論）</label>
-            <select id="analysisProviderSelect" class="analyze-select">
-              <option value="gemini">Gemini API（自填模型＋測試連線）</option>
-              <option value="openrouter">OpenRouter（固定 openrouter:free）</option>
-            </select>
-            <div class="analyze-row">
-              <input id="analysisModelInput" type="text" class="analyze-input" placeholder="輸入 Gemini 模型，如 gemini-3.8-flash" value="gemini-3.8-flash" />
-              <button id="btnTestAnalysisConn" type="button" class="lg-btn btn-probe">測試連線</button>
-            </div>
-            <span id="analysisConnStatus" class="conn-status wait">尚未測試連線（需通過才可送出）</span>
+          <div class="analyze-row">
+            <input id="analysisModelInput" type="text" class="analyze-input" placeholder="gemini-3.8-flash" value="gemini-3.8-flash" />
+            <button id="btnTestAnalysisConn" type="button" class="lg-btn btn-probe" data-lg-press>測試連線</button>
           </div>
-
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="translateProviderSelect">翻譯與摘要模型</label>
-            <select id="translateProviderSelect" class="analyze-select">
-              <option value="openrouter">OpenRouter（固定 openrouter:free）</option>
-              <option value="gemini">Gemini API（自填模型＋測試連線）</option>
-            </select>
-            <div class="analyze-row">
-              <input id="translateModelInput" type="text" class="analyze-input" value="openrouter:free" readonly />
-              <button id="btnTestTranslateConn" type="button" class="lg-btn btn-probe hidden">測試連線</button>
-            </div>
-            <span id="translateConnStatus" class="conn-status ok">OpenRouter :free 已就緒</span>
-          </div>
-
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="geminiKeyProbeInput">Gemini API Key（僅本機連線測試用，不傳送至第三方）</label>
-            <input id="geminiKeyProbeInput" type="password" class="analyze-input" placeholder="貼上 AIza... 以啟用測試連線" autocomplete="off" />
-          </div>
-
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="profileSelect">思考檔位（Reasoning Profile）</label>
-            <select id="profileSelect" class="analyze-select">
-              <option value="fast">fast（輕量快速 / low 思考）</option>
-              <option value="balanced" selected>balanced（推薦均衡 / medium 思考）</option>
-              <option value="deep">deep（深度推論 / high 思考）</option>
-            </select>
-          </div>
-
-          <div class="analyze-form-group">
-            <label class="analyze-label" for="gasUrlInput">GAS 雲端橋接網址（選填，用於背景佇列派發）</label>
-            <input id="gasUrlInput" type="url" class="analyze-input" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-
-          <button id="btnSaveAnalyzePrefs" type="button" class="lg-btn btn-save-prefs">
-            儲存設定（固定目前模型與檔位）
-          </button>
-          <span id="analyzePrefsNotice" class="prefs-notice hidden" role="status">✓ 模型與檔位設定已儲存</span>
-
-          <button id="btnSubmitAnalyze" type="button" class="btn-submit-primary" disabled>
-            確認送出背景分析（請先完成連線測試）
-          </button>
+          <span id="analysisConnStatus" class="conn-status wait">尚未測試連線</span>
         </div>
+
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="translateProviderSelect">翻譯與摘要模型</label>
+          <select id="translateProviderSelect" class="sr-only-select" aria-hidden="true" tabindex="-1">
+            <option value="openrouter">OpenRouter</option>
+            <option value="gemini">Gemini API</option>
+          </select>
+          <div id="segTranslateProvider" class="lg-seg-wrap" style="--seg-count:2" role="tablist" aria-label="翻譯模型供應商">
+            <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 2)"></div>
+            <button type="button" class="lg-seg-btn is-active" data-val="openrouter">OpenRouter :free</button>
+            <button type="button" class="lg-seg-btn" data-val="gemini">Gemini API</button>
+          </div>
+          <div class="analyze-row">
+            <input id="translateModelInput" type="text" class="analyze-input" value="openrouter:free" readonly />
+            <button id="btnTestTranslateConn" type="button" class="lg-btn btn-probe hidden" data-lg-press>測試連線</button>
+          </div>
+          <span id="translateConnStatus" class="conn-status ok">OpenRouter :free 已就緒</span>
+        </div>
+
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="geminiKeyProbeInput">Gemini API Key</label>
+          <input id="geminiKeyProbeInput" type="password" class="analyze-input" placeholder="AIza..." autocomplete="off" />
+        </div>
+
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="profileSelect">思考檔位</label>
+          <select id="profileSelect" class="sr-only-select" aria-hidden="true" tabindex="-1">
+            <option value="fast">fast</option>
+            <option value="balanced" selected>balanced</option>
+            <option value="deep">deep</option>
+          </select>
+          <div id="segProfile" class="lg-seg-wrap" style="--seg-count:3" role="tablist" aria-label="思考檔位">
+            <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 3)"></div>
+            <button type="button" class="lg-seg-btn" data-val="fast">fast</button>
+            <button type="button" class="lg-seg-btn is-active" data-val="balanced">balanced</button>
+            <button type="button" class="lg-seg-btn" data-val="deep">deep</button>
+          </div>
+        </div>
+
+        <div class="analyze-form-group">
+          <label class="analyze-label" for="gasUrlInput">GAS 雲端橋接網址</label>
+          <input id="gasUrlInput" type="url" class="analyze-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+
+        <button id="btnSaveAnalyzePrefs" type="button" class="lg-btn btn-save-prefs" data-lg-press>
+          儲存設定
+        </button>
+        <span id="analyzePrefsNotice" class="prefs-notice hidden" role="status">✓ 模型與檔位設定已儲存</span>
+
+        <button id="btnSubmitAnalyze" type="button" class="lg-btn btn-submit-primary" data-lg-press disabled>
+          確認送出背景分析
+        </button>
       </div>
     </div>
   </dialog>
 
   <script type="module">
-    import { attachAndroidEdgeStretch } from './js/android-overscroll.js?v=lg1';
+    import { attachAndroidEdgeStretch } from './js/android-overscroll.js?v=lg2';
+    import { attachOpticalGlass, attachDropletPress, attachLiquidSegmented } from './js/optical-glass.js?v=lg2';
+
     attachAndroidEdgeStretch(
       document.scrollingElement || document.documentElement,
       document.getElementById('app-shell')
     );
+
+    attachOpticalGlass();
+
+    document.querySelectorAll('[data-lg-press]').forEach((el) => {
+      attachDropletPress(el);
+    });
+
+    const segBindings = [
+      { wrapId: 'segAnalysisProvider', selectId: 'analysisProviderSelect' },
+      { wrapId: 'segTranslateProvider', selectId: 'translateProviderSelect' },
+      { wrapId: 'segProfile', selectId: 'profileSelect' }
+    ];
+    const segSyncers = [];
+    for (const b of segBindings) {
+      const wrap = document.getElementById(b.wrapId);
+      const sel = document.getElementById(b.selectId);
+      if (!wrap || !sel) continue;
+      const btns = Array.from(wrap.querySelectorAll('.lg-seg-btn'));
+      const ctrl = attachLiquidSegmented(wrap, (idx) => {
+        const val = btns[idx] && btns[idx].getAttribute('data-val');
+        if (val && sel.value !== val) {
+          sel.value = val;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+      const syncFromSelect = () => {
+        const idx = btns.findIndex((btn) => btn.getAttribute('data-val') === sel.value);
+        if (idx >= 0 && ctrl && typeof ctrl.select === 'function') {
+          ctrl.select(idx);
+        }
+      };
+      sel.addEventListener('change', syncFromSelect);
+      segSyncers.push(syncFromSelect);
+    }
+    window.__lgSyncSegs = () => {
+      segSyncers.forEach((fn) => fn());
+      window.dispatchEvent(new Event('resize'));
+    };
   </script>
 
   <script>
@@ -3356,6 +3435,22 @@
         }
       }
 
+      const modalSurface = document.getElementById("analyzeModalSurface");
+      function closeAnalyzeDialog() {
+        if (modalSurface) {
+          modalSurface.classList.remove("lg-pop-enter");
+          modalSurface.classList.add("lg-pop-exit");
+          setTimeout(() => {
+            modalSurface.classList.remove("lg-pop-exit");
+            if (typeof modal.close === "function" && modal.open) modal.close();
+            else modal.removeAttribute("open");
+          }, 180);
+        } else {
+          if (typeof modal.close === "function" && modal.open) modal.close();
+          else modal.removeAttribute("open");
+        }
+      }
+
       if (btnOpen) {
         btnOpen.addEventListener("click", () => {
           loadSavedPrefs();
@@ -3367,13 +3462,18 @@
           } else {
             modal.setAttribute("open", "");
           }
+          if (modalSurface) {
+            modalSurface.classList.remove("lg-pop-exit");
+            void modalSurface.offsetWidth;
+            modalSurface.classList.add("lg-pop-enter");
+          }
+          if (typeof window.__lgSyncSegs === "function") {
+            requestAnimationFrame(() => window.__lgSyncSegs());
+          }
         });
       }
       if (btnClose) {
-        btnClose.addEventListener("click", () => {
-          if (typeof modal.close === "function" && modal.open) modal.close();
-          else modal.removeAttribute("open");
-        });
+        btnClose.addEventListener("click", closeAnalyzeDialog);
       }
       if (btnSavePrefs) {
         btnSavePrefs.addEventListener("click", () => {
@@ -3416,8 +3516,9 @@
         saveCurrentPrefs();
         const gasUrl = (gasInput && gasInput.value.trim()) || state.gasUrl;
         submitBtn.disabled = true;
-        submitBtn.textContent = "派發背景任務中...";
+        submitBtn.textContent = "正在啟動雲端分析...";
         const jobs = readActiveJobs();
+        let anyDispatched = false;
         for (const st of rawStocks) {
           const payload = {
             stock: st,
@@ -3430,6 +3531,7 @@
           };
           let jobId = Math.random().toString(16).slice(2, 10);
           let delivered = gasUrl ? "gas_error" : "local";
+          let status = "queued";
           if (gasUrl) {
             try {
               const r = await fetch(gasUrl, {
@@ -3440,16 +3542,19 @@
               const d = await r.json().catch(() => null);
               if (d && d.ok && d.task && d.task.id) {
                 jobId = d.task.id;
-                delivered = "gas";
+                delivered = d.dispatched ? "dispatched" : "gas";
+                if (d.dispatched) {
+                  status = "analyzing";
+                  anyDispatched = true;
+                }
               }
             } catch (_) {}
           }
-          jobs.push({ id: jobId, code: st, status: "queued", delivered, created_at: new Date().toISOString() });
+          jobs.push({ id: jobId, code: st, status, delivered, created_at: new Date().toISOString() });
         }
         writeActiveJobs(jobs);
-        if (typeof modal.close === "function" && modal.open) modal.close();
-        else modal.removeAttribute("open");
-        showToast(gasUrl ? "已送達 GAS 雲端佇列，可安心切換 App" : "尚未設定 GAS 網址，已暫存於本機提示");
+        closeAnalyzeDialog();
+        showToast(anyDispatched ? "雲端分析引擎已立即啟動" : (gasUrl ? "已送達 GAS 雲端佇列" : "尚未設定 GAS 網址，僅本機暫存"));
         fetchOverviewState(true);
       });
 

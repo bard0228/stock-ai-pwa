@@ -122,19 +122,87 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           INPUT_STOCKS: ${{ github.event.inputs.stocks }}
+          INPUT_AP: ${{ github.event.inputs.analysis_provider }}
+          INPUT_AM: ${{ github.event.inputs.analysis_model }}
+          INPUT_TP: ${{ github.event.inputs.translate_provider }}
+          INPUT_TM: ${{ github.event.inputs.translate_model }}
+          INPUT_PROFILE: ${{ github.event.inputs.profile }}
+          INPUT_MAX_NTD: ${{ github.event.inputs.max_ntd }}
           CLOUD_SYNC: '1'
         run: |
-          REQ_JSON=$(python - <<'PY'
-          import json, os
-          stocks = [s.strip() for s in os.environ["INPUT_STOCKS"].split(",") if s.strip()]
-          print(json.dumps([{"stock": s} for s in stocks]))
+          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python - <<'PY'
+          import io, json, os, subprocess, sys
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaIoBaseDownload, MediaIoBaseUpload
+
+          QUEUE_FILE_ID = "15iZqp24b1BtGcyyxrOEjXyvHEId1sc0d"
+          PY_BIN = "/tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python"
+          RUN_SCRIPT = "/tmp/kit_root/stock_ai_kit/run_stock.py"
+
+          def get_drive():
+              sa = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+              if not sa:
+                  return None
+              creds = service_account.Credentials.from_service_account_info(
+                  json.loads(sa), scopes=["https://www.googleapis.com/auth/drive"]
+              )
+              return build("drive", "v3", credentials=creds, cache_discovery=False)
+
+          def read_queue(svc):
+              buf = io.BytesIO()
+              dl = MediaIoBaseDownload(buf, svc.files().get_media(fileId=QUEUE_FILE_ID))
+              done = False
+              while not done:
+                  _, done = dl.next_chunk()
+              return json.loads(buf.getvalue().decode("utf-8"))
+
+          def write_queue(svc, data):
+              raw = json.dumps(data, ensure_ascii=False, indent=2).encode("utf-8")
+              media = MediaIoBaseUpload(io.BytesIO(raw), mimetype="application/json", resumable=False)
+              svc.files().update(fileId=QUEUE_FILE_ID, media_body=media).execute()
+
+          stocks_in = os.environ.get("INPUT_STOCKS", "").strip()
+          if stocks_in:
+              req = [{"stock": s.strip()} for s in stocks_in.split(",") if s.strip()]
+              cmd = [
+                  PY_BIN, RUN_SCRIPT,
+                  "--analysis-provider", os.environ.get("INPUT_AP") or "gemini",
+                  "--analysis-model", os.environ.get("INPUT_AM") or "gemini-3.8-flash",
+                  "--translate-provider", os.environ.get("INPUT_TP") or "openrouter",
+                  "--translate-model", os.environ.get("INPUT_TM") or "openrouter:free",
+                  "--profile", os.environ.get("INPUT_PROFILE") or "balanced",
+                  "--max-ntd", os.environ.get("INPUT_MAX_NTD") or "30",
+                  "--requests-json", json.dumps(req, ensure_ascii=False),
+              ]
+              sys.exit(subprocess.call(cmd))
+
+          svc = get_drive()
+          if not svc:
+              print("No INPUT_STOCKS and no GOOGLE_SERVICE_ACCOUNT_JSON; skip.")
+              sys.exit(0)
+
+          qdata = read_queue(svc)
+          pending = [t for t in qdata.get("queue", []) if t.get("status") == "queued"]
+          if not pending:
+              print("No queued tasks in queue.json.")
+              sys.exit(0)
+
+          for t in pending[:5]:
+              t["status"] = "analyzing"
+          write_queue(svc, qdata)
+
+          for t in pending[:5]:
+              cmd = [
+                  PY_BIN, RUN_SCRIPT, str(t.get("stock") or t.get("code")),
+                  "--analysis-provider", str(t.get("analysis_provider") or "gemini"),
+                  "--analysis-model", str(t.get("analysis_model") or "gemini-3.8-flash"),
+                  "--translate-provider", str(t.get("translate_provider") or "openrouter"),
+                  "--translate-model", str(t.get("translate_model") or "openrouter:free"),
+                  "--profile", str(t.get("profile") or "balanced"),
+                  "--max-ntd", str(t.get("max_ntd") or 30),
+              ]
+              rc = subprocess.call(cmd)
+              t["status"] = "complete" if rc == 0 else "failed"
+              write_queue(svc, qdata)
           PY
-          )
-          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python /tmp/kit_root/stock_ai_kit/run_stock.py \
-            --analysis-provider "${{ github.event.inputs.analysis_provider }}" \
-            --analysis-model "${{ github.event.inputs.analysis_model }}" \
-            --translate-provider "${{ github.event.inputs.translate_provider }}" \
-            --translate-model "${{ github.event.inputs.translate_model }}" \
-            --profile "${{ github.event.inputs.profile }}" \
-            --max-ntd "${{ github.event.inputs.max_ntd }}" \
-            --requests-json "$REQ_JSON"

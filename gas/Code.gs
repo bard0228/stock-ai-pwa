@@ -99,6 +99,46 @@ function doPost(e) {
   }
 }
 
+function _triggerGitHubAnalysis(task) {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) {
+    return { dispatched: false, reason: 'missing_github_token' };
+  }
+  const url = 'https://api.github.com/repos/bard0228/stock-ai-pwa/actions/workflows/analyze_stock.yml/dispatches';
+  const payload = {
+    ref: 'main',
+    inputs: {
+      stocks: String(task.stock || task.code || ''),
+      analysis_provider: String(task.analysis_provider || 'gemini'),
+      analysis_model: String(task.analysis_model || 'gemini-3.8-flash'),
+      translate_provider: String(task.translate_provider || 'openrouter'),
+      translate_model: String(task.translate_model || 'openrouter:free'),
+      profile: String(task.profile || 'balanced'),
+      max_ntd: String(task.max_ntd || 30),
+    }
+  };
+  try {
+    const resp = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      muteHttpExceptions: true,
+      headers: {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      payload: JSON.stringify(payload)
+    });
+    const code = resp.getResponseCode();
+    if (code === 204 || (code >= 200 && code < 300)) {
+      return { dispatched: true };
+    }
+    return { dispatched: false, reason: 'http_' + code, detail: resp.getContentText().slice(0, 120) };
+  } catch (e) {
+    return { dispatched: false, reason: String(e).slice(0, 120) };
+  }
+}
+
 function _enqueueTask(stockRaw, forceRebuild, opts) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -125,12 +165,21 @@ function _enqueueTask(stockRaw, forceRebuild, opts) {
       status: 'queued',
       created_at: nowIso
     };
+    const dispatchRes = _triggerGitHubAnalysis(task);
+    if (dispatchRes.dispatched) {
+      task.status = 'analyzing';
+    }
     const list = Array.isArray(qData.queue) ? qData.queue : [];
     list.push(task);
     qData.queue = list.slice(-100);
     qData.updated_at = nowIso;
     _writeJsonFile(QUEUE_FILE_ID, qData);
-    return _jsonResponse({ ok: true, task: task });
+    return _jsonResponse({
+      ok: true,
+      task: task,
+      dispatched: dispatchRes.dispatched,
+      dispatch_reason: dispatchRes.reason || ''
+    });
   } finally {
     lock.releaseLock();
   }
