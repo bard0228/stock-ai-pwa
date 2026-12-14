@@ -61,25 +61,41 @@ function doPost(e) {
     if (!stock) {
       return _jsonResponse({ ok: false, error: 'Missing stock parameter' });
     }
-    return _enqueueTask(stock, forceRebuild);
+    return _enqueueTask(stock, forceRebuild, {
+      analysis_provider: body.analysis_provider || 'gemini',
+      analysis_model: body.analysis_model || '',
+      translate_provider: body.translate_provider || 'openrouter',
+      translate_model: body.translate_model || '',
+      profile: body.profile || 'balanced',
+      max_ntd: Number(body.max_ntd || 30),
+    });
   } catch (err) {
     return _jsonResponse({ ok: false, error: String(err) });
   }
 }
 
-function _enqueueTask(stockRaw, forceRebuild) {
+function _enqueueTask(stockRaw, forceRebuild, opts) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const qData = _readJsonFile(QUEUE_FILE_ID, { updated_at: new Date().toISOString(), queue: [] });
     const nowIso = new Date().toISOString();
     const taskId = Math.random().toString(16).substring(2, 10);
+    const cfg = opts || {};
+    const ap = cfg.analysis_provider === 'openrouter' ? 'openrouter' : 'gemini';
+    const tp = cfg.translate_provider === 'gemini' ? 'gemini' : 'openrouter';
     const task = {
       id: taskId,
       stock: stockRaw,
       code: stockRaw.toUpperCase(),
       name: stockRaw,
       force_rebuild: Boolean(forceRebuild),
+      analysis_provider: ap,
+      analysis_model: ap === 'openrouter' ? 'openrouter:free' : String(cfg.analysis_model || 'gemini-3.8-flash'),
+      translate_provider: tp,
+      translate_model: tp === 'openrouter' ? 'openrouter:free' : String(cfg.translate_model || 'gemini-3.8-flash'),
+      profile: String(cfg.profile || 'balanced'),
+      max_ntd: Number(cfg.max_ntd || 30),
       source: 'gas_pwa',
       status: 'queued',
       created_at: nowIso

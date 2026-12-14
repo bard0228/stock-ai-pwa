@@ -1,0 +1,138 @@
+name: Stock AI Cloud Analysis Engine
+
+on:
+  workflow_dispatch:
+    inputs:
+      stocks:
+        description: '股票代號（逗號分隔，如 0050,2330,2308）'
+        required: true
+        type: string
+      analysis_provider:
+        description: '分析模型供應商'
+        required: true
+        default: 'gemini'
+        type: choice
+        options:
+          - gemini
+          - openrouter
+      analysis_model:
+        description: '分析模型名稱（OpenRouter 固定為 openrouter:free）'
+        required: false
+        default: 'gemini-3.8-flash'
+        type: string
+      translate_provider:
+        description: '翻譯與摘要供應商'
+        required: true
+        default: 'openrouter'
+        type: choice
+        options:
+          - openrouter
+          - gemini
+      translate_model:
+        description: '翻譯模型名稱（OpenRouter 固定為 openrouter:free）'
+        required: false
+        default: 'openrouter:free'
+        type: string
+      profile:
+        description: '思考檔位'
+        required: true
+        default: 'balanced'
+        type: choice
+        options:
+          - fast
+          - balanced
+          - deep
+      max_ntd:
+        description: '單次預算上限 (NT$)'
+        required: false
+        default: '30'
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-ai-analysis
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout stock-ai-pwa
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download stock_ai_kit from Google Drive
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          pip install -q google-auth google-api-python-client
+          python - <<'PY'
+          import io, json, os, zipfile
+          from google.oauth2 import service_account
+          from googleapiclient.discovery import build
+          from googleapiclient.http import MediaIoBaseDownload
+
+          sa = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
+          if not sa:
+              raise SystemExit("Missing GOOGLE_SERVICE_ACCOUNT_JSON secret")
+          creds = service_account.Credentials.from_service_account_info(
+              json.loads(sa), scopes=["https://www.googleapis.com/auth/drive.readonly"]
+          )
+          svc = build("drive", "v3", credentials=creds, cache_discovery=False)
+          req = svc.files().get_media(fileId="1DZcUAHoVAmqOJt_qbbZTRUl3Uq2yRyEs")
+          buf = io.BytesIO()
+          dl = MediaIoBaseDownload(buf, req)
+          done = False
+          while not done:
+              _, done = dl.next_chunk()
+          buf.seek(0)
+          with zipfile.ZipFile(buf) as zf:
+              zf.extractall("/tmp/kit_root")
+          PY
+
+      - name: Cache & Install stock_ai_kit venv
+        uses: actions/cache@v4
+        id: venv-cache
+        with:
+          path: /tmp/kit_root/stock_ai_kit/tradingagents/.venv
+          key: kit-venv-v1-${{ hashFiles('/tmp/kit_root/stock_ai_kit/requirements-*.txt') }}
+
+      - name: Install Python dependencies
+        if: steps.venv-cache.outputs.cache-hit != 'true'
+        run: |
+          python -m venv /tmp/kit_root/stock_ai_kit/tradingagents/.venv
+          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu \
+            -r /tmp/kit_root/stock_ai_kit/requirements-tradingagents.txt \
+            -r /tmp/kit_root/stock_ai_kit/requirements-kronos.txt
+          ln -sfn /tmp/kit_root/stock_ai_kit/tradingagents/.venv /tmp/kit_root/stock_ai_kit/kronos/.venv
+
+      - name: Run T-K-Q Stock Analysis Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          INPUT_STOCKS: ${{ github.event.inputs.stocks }}
+          CLOUD_SYNC: '1'
+        run: |
+          REQ_JSON=$(python - <<'PY'
+          import json, os
+          stocks = [s.strip() for s in os.environ["INPUT_STOCKS"].split(",") if s.strip()]
+          print(json.dumps([{"stock": s} for s in stocks]))
+          PY
+          )
+          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python /tmp/kit_root/stock_ai_kit/run_stock.py \
+            --analysis-provider "${{ github.event.inputs.analysis_provider }}" \
+            --analysis-model "${{ github.event.inputs.analysis_model }}" \
+            --translate-provider "${{ github.event.inputs.translate_provider }}" \
+            --translate-model "${{ github.event.inputs.translate_model }}" \
+            --profile "${{ github.event.inputs.profile }}" \
+            --max-ntd "${{ github.event.inputs.max_ntd }}" \
+            --requests-json "$REQ_JSON"

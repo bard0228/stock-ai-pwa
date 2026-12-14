@@ -1264,6 +1264,99 @@
         display: inline-block;
       }
     }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-new-analyze {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 10px rgba(31, 41, 55, 0.06);
+      cursor: pointer;
+    }
+    .bg-task-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border-radius: 18px;
+      font-size: 13px;
+    }
+    .bg-task-banner.hidden { display: none; }
+    .analyze-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .analyze-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .analyze-input, .analyze-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink-primary);
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .analyze-input[readonly] {
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+    .analyze-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-probe {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+    }
+    .conn-status {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .conn-status.ok { color: #15803d; }
+    .conn-status.err { color: #b91c1c; }
+    .conn-status.wait { color: #64748b; }
+    .btn-submit-primary {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      background: #1e293b;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .btn-submit-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
@@ -1278,10 +1371,13 @@
         <h1 class="brand-title">為你股掌</h1>
       </div>
 
-      <button id="btnSyncNow" type="button" class="lg-btn lg-btn-reset sync-btn" aria-label="同步雲端資料">
-        <span id="syncDot" class="sync-dot"></span>
-        <span id="syncStatusText">已同步</span>
-      </button>
+      <div class="header-actions">
+        <button id="btnOpenAnalyze" type="button" class="lg-btn btn-new-analyze">+ 新增分析</button>
+        <button id="btnSyncNow" type="button" class="lg-btn lg-btn-reset sync-btn" aria-label="同步雲端資料">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncStatusText">已同步</span>
+        </button>
+      </div>
     </header>
 
     <section class="kpi-grid" aria-label="分析統計">
@@ -1317,6 +1413,11 @@
         </div>
       </button>
     </section>
+
+    <div id="bgTaskBanner" class="lg-glass bg-task-banner hidden" role="status" aria-live="polite">
+      <span id="bgTaskBannerText">背景分析執行中（可安全切換 App）</span>
+      <button id="btnClearBgTasks" type="button" class="lg-btn btn-probe">清除已完成</button>
+    </div>
 
     <section id="mainPanel" class="lg-glass">
       <div class="toolbar-shell">
@@ -1483,6 +1584,77 @@
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="analyzeModal" class="lg-modal" aria-labelledby="analyzeModalTitle">
+    <div class="lg-ice-frame lg-modal-frame">
+      <div class="lg-inner-glass lg-modal-inner">
+        <div class="lg-modal-header">
+          <span id="analyzeModalTitle" class="lg-modal-title">新增背景股票分析</span>
+          <button id="btnCloseAnalyzeModal" type="button" class="lg-btn lg-btn-reset lg-icon-btn" aria-label="關閉分析設定">
+            <svg class="lg-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="lg-modal-body" style="padding: 16px;">
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="analyzeStockInput">股票代號（多檔可用逗號分隔，如 0050, 2330, 2308）</label>
+            <input id="analyzeStockInput" type="text" class="analyze-input" placeholder="例如：0050, 2330, 2308" autocomplete="off" />
+          </div>
+
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="analysisProviderSelect">分析模型（T-K-Q 多角色辯論）</label>
+            <select id="analysisProviderSelect" class="analyze-select">
+              <option value="gemini">Gemini API（自填模型＋測試連線）</option>
+              <option value="openrouter">OpenRouter（固定 openrouter:free）</option>
+            </select>
+            <div class="analyze-row">
+              <input id="analysisModelInput" type="text" class="analyze-input" placeholder="輸入 Gemini 模型，如 gemini-3.8-flash" value="gemini-3.8-flash" />
+              <button id="btnTestAnalysisConn" type="button" class="lg-btn btn-probe">測試連線</button>
+            </div>
+            <span id="analysisConnStatus" class="conn-status wait">尚未測試連線（需通過才可送出）</span>
+          </div>
+
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="translateProviderSelect">翻譯與摘要模型</label>
+            <select id="translateProviderSelect" class="analyze-select">
+              <option value="openrouter">OpenRouter（固定 openrouter:free）</option>
+              <option value="gemini">Gemini API（自填模型＋測試連線）</option>
+            </select>
+            <div class="analyze-row">
+              <input id="translateModelInput" type="text" class="analyze-input" value="openrouter:free" readonly />
+              <button id="btnTestTranslateConn" type="button" class="lg-btn btn-probe hidden">測試連線</button>
+            </div>
+            <span id="translateConnStatus" class="conn-status ok">OpenRouter :free 已就緒</span>
+          </div>
+
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="geminiKeyProbeInput">Gemini API Key（僅本機連線測試用，不傳送至第三方）</label>
+            <input id="geminiKeyProbeInput" type="password" class="analyze-input" placeholder="貼上 AIza... 以啟用測試連線" autocomplete="off" />
+          </div>
+
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="profileSelect">思考檔位（Reasoning Profile）</label>
+            <select id="profileSelect" class="analyze-select">
+              <option value="fast">fast（輕量快速 / low 思考）</option>
+              <option value="balanced" selected>balanced（推薦均衡 / medium 思考）</option>
+              <option value="deep">deep（深度推論 / high 思考）</option>
+            </select>
+          </div>
+
+          <div class="analyze-form-group">
+            <label class="analyze-label" for="gasUrlInput">GAS 雲端橋接網址（選填，用於背景佇列派發）</label>
+            <input id="gasUrlInput" type="url" class="analyze-input" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+
+          <button id="btnSubmitAnalyze" type="button" class="btn-submit-primary" disabled>
+            確認送出背景分析（請先完成連線測試）
+          </button>
         </div>
       </div>
     </div>
@@ -2839,6 +3011,272 @@
       }
     }
 
+    function initAnalyzeCenter() {
+      const modal = document.getElementById("analyzeModal");
+      const btnOpen = document.getElementById("btnOpenAnalyze");
+      const btnClose = document.getElementById("btnCloseAnalyzeModal");
+      const stockInput = document.getElementById("analyzeStockInput");
+      const apSelect = document.getElementById("analysisProviderSelect");
+      const apModelInput = document.getElementById("analysisModelInput");
+      const apTestBtn = document.getElementById("btnTestAnalysisConn");
+      const apStatus = document.getElementById("analysisConnStatus");
+      const tpSelect = document.getElementById("translateProviderSelect");
+      const tpModelInput = document.getElementById("translateModelInput");
+      const tpTestBtn = document.getElementById("btnTestTranslateConn");
+      const tpStatus = document.getElementById("translateConnStatus");
+      const keyInput = document.getElementById("geminiKeyProbeInput");
+      const profileSelect = document.getElementById("profileSelect");
+      const gasInput = document.getElementById("gasUrlInput");
+      const submitBtn = document.getElementById("btnSubmitAnalyze");
+      const bgBanner = document.getElementById("bgTaskBanner");
+      const bgBannerText = document.getElementById("bgTaskBannerText");
+      const btnClearBg = document.getElementById("btnClearBgTasks");
+
+      if (!modal || !submitBtn) return;
+
+      const LS_JOBS_KEY = "stock_ai_active_jobs";
+      const LS_GKEY = "stock_ai_gemini_probe_key";
+      let analysisReady = false;
+      let translateReady = true;
+
+      if (keyInput) keyInput.value = localStorage.getItem(LS_GKEY) || "";
+      if (gasInput) gasInput.value = state.gasUrl || "";
+
+      function readActiveJobs() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(LS_JOBS_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) { return []; }
+      }
+
+      function writeActiveJobs(arr) {
+        try { localStorage.setItem(LS_JOBS_KEY, JSON.stringify(arr.slice(-15))); } catch (_) {}
+        renderBgBanner();
+      }
+
+      function renderBgBanner() {
+        if (!bgBanner || !bgBannerText) return;
+        const jobs = readActiveJobs();
+        if (!jobs.length) {
+          bgBanner.classList.add("hidden");
+          return;
+        }
+        const recordCodes = new Set((state.records || []).map((r) => String(r.code || r.stock || "").toUpperCase()));
+        let activeCount = 0;
+        const updated = jobs.map((j) => {
+          const code = String(j.code || "").toUpperCase();
+          if (j.status !== "complete" && recordCodes.has(code) && j.markSyncedByOverview) {
+            return { ...j, status: "complete" };
+          }
+          if (j.status !== "complete" && j.status !== "failed") activeCount++;
+          return j;
+        });
+        if (JSON.stringify(updated) !== JSON.stringify(jobs)) {
+          try { localStorage.setItem(LS_JOBS_KEY, JSON.stringify(updated)); } catch (_) {}
+        }
+        const doneCount = updated.length - activeCount;
+        bgBanner.classList.remove("hidden");
+        if (activeCount > 0) {
+          const names = updated.filter((j) => j.status !== "complete").map((j) => j.code).join(", ");
+          bgBannerText.textContent = `背景分析中 (${activeCount} 檔：${names}) — 可安心切換其他 App，完成後自動同步`;
+        } else {
+          bgBannerText.textContent = `背景分析已全數完成（${doneCount} 檔）`;
+        }
+      }
+
+      function updateSubmitGate() {
+        const hasStock = Boolean(stockInput && stockInput.value.trim());
+        const ok = hasStock && analysisReady && translateReady;
+        submitBtn.disabled = !ok;
+        if (!hasStock) {
+          submitBtn.textContent = "確認送出背景分析（請輸入股票代號）";
+        } else if (!analysisReady || !translateReady) {
+          submitBtn.textContent = "確認送出背景分析（請先完成 Gemini 連線測試）";
+        } else {
+          submitBtn.textContent = "確認送出背景分析";
+        }
+      }
+
+      function syncProviderUI(which) {
+        const isAnalysis = which === "analysis";
+        const sel = isAnalysis ? apSelect : tpSelect;
+        const inp = isAnalysis ? apModelInput : tpModelInput;
+        const btn = isAnalysis ? apTestBtn : tpTestBtn;
+        const st = isAnalysis ? apStatus : tpStatus;
+        if (!sel || !inp || !btn || !st) return;
+
+        if (sel.value === "openrouter") {
+          inp.value = "openrouter:free";
+          inp.readOnly = true;
+          btn.classList.add("hidden");
+          st.textContent = "OpenRouter :free 已就緒";
+          st.className = "conn-status ok";
+          if (isAnalysis) analysisReady = true; else translateReady = true;
+        } else {
+          inp.readOnly = false;
+          if (!inp.value || inp.value === "openrouter:free") inp.value = "gemini-3.8-flash";
+          btn.classList.remove("hidden");
+          st.textContent = "尚未測試連線（需通過才可送出）";
+          st.className = "conn-status wait";
+          if (isAnalysis) analysisReady = false; else translateReady = false;
+        }
+        updateSubmitGate();
+      }
+
+      async function probeGemini(which) {
+        const isAnalysis = which === "analysis";
+        const inp = isAnalysis ? apModelInput : tpModelInput;
+        const st = isAnalysis ? apStatus : tpStatus;
+        const btn = isAnalysis ? apTestBtn : tpTestBtn;
+        const modelName = (inp && inp.value || "").trim();
+        const apiKey = (keyInput && keyInput.value || "").trim();
+        if (!modelName) {
+          st.textContent = "請先輸入 Gemini 模型名稱";
+          st.className = "conn-status err";
+          return;
+        }
+        if (!apiKey) {
+          st.textContent = "請先貼上 Gemini API Key 才能測試連線";
+          st.className = "conn-status err";
+          return;
+        }
+        try { localStorage.setItem(LS_GKEY, apiKey); } catch (_) {}
+        st.textContent = "正在測試連線...";
+        st.className = "conn-status wait";
+        if (btn) btn.disabled = true;
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "ping" }] }],
+              generationConfig: { maxOutputTokens: 1, temperature: 0 }
+            })
+          });
+          if (res.ok) {
+            st.textContent = `連線成功 ✓ (${modelName})`;
+            st.className = "conn-status ok";
+            if (isAnalysis) analysisReady = true; else translateReady = true;
+          } else {
+            const errTxt = await res.text().catch(() => "");
+            st.textContent = `連線失敗 ✕ (HTTP ${res.status}) ${errTxt.slice(0, 60)}`;
+            st.className = "conn-status err";
+            if (isAnalysis) analysisReady = false; else translateReady = false;
+          }
+        } catch (e) {
+          st.textContent = `連線失敗 ✕ (${e && e.message ? e.message : "網路錯誤"})`;
+          st.className = "conn-status err";
+          if (isAnalysis) analysisReady = false; else translateReady = false;
+        } finally {
+          if (btn) btn.disabled = false;
+          updateSubmitGate();
+        }
+      }
+
+      if (btnOpen) {
+        btnOpen.addEventListener("click", () => {
+          syncProviderUI("analysis");
+          syncProviderUI("translate");
+          if (typeof modal.showModal === "function") {
+            if (!modal.open) modal.showModal();
+          } else {
+            modal.setAttribute("open", "");
+          }
+        });
+      }
+      if (btnClose) {
+        btnClose.addEventListener("click", () => {
+          if (typeof modal.close === "function" && modal.open) modal.close();
+          else modal.removeAttribute("open");
+        });
+      }
+      if (stockInput) stockInput.addEventListener("input", updateSubmitGate);
+      if (apSelect) apSelect.addEventListener("change", () => syncProviderUI("analysis"));
+      if (tpSelect) tpSelect.addEventListener("change", () => syncProviderUI("translate"));
+      if (apModelInput) apModelInput.addEventListener("input", () => { if (apSelect.value === "gemini") { analysisReady = false; apStatus.textContent = "模型已變更，請重新測試連線"; apStatus.className = "conn-status wait"; updateSubmitGate(); } });
+      if (tpModelInput) tpModelInput.addEventListener("input", () => { if (tpSelect.value === "gemini") { translateReady = false; tpStatus.textContent = "模型已變更，請重新測試連線"; tpStatus.className = "conn-status wait"; updateSubmitGate(); } });
+      if (keyInput) keyInput.addEventListener("input", () => {
+        if (apSelect.value === "gemini") analysisReady = false;
+        if (tpSelect.value === "gemini") translateReady = false;
+        updateSubmitGate();
+      });
+      if (apTestBtn) apTestBtn.addEventListener("click", () => probeGemini("analysis"));
+      if (tpTestBtn) tpTestBtn.addEventListener("click", () => probeGemini("translate"));
+      if (gasInput) gasInput.addEventListener("change", () => {
+        state.gasUrl = gasInput.value.trim();
+        try { localStorage.setItem("stock_ai_gas_url", state.gasUrl); } catch (_) {}
+      });
+
+      if (btnClearBg) {
+        btnClearBg.addEventListener("click", () => {
+          const left = readActiveJobs().filter((j) => j.status !== "complete");
+          writeActiveJobs(left);
+        });
+      }
+
+      submitBtn.addEventListener("click", async () => {
+        const rawStocks = (stockInput.value || "").split(/[,，\s]+/).map((s) => s.trim().toUpperCase()).filter(Boolean);
+        if (!rawStocks.length) return;
+        const gasUrl = (gasInput && gasInput.value.trim()) || state.gasUrl;
+        if (gasUrl) {
+          state.gasUrl = gasUrl;
+          try { localStorage.setItem("stock_ai_gas_url", gasUrl); } catch (_) {}
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = "派發背景任務中...";
+        const jobs = readActiveJobs();
+        for (const st of rawStocks) {
+          const payload = {
+            stock: st,
+            analysis_provider: apSelect.value,
+            analysis_model: apModelInput.value.trim(),
+            translate_provider: tpSelect.value,
+            translate_model: tpModelInput.value.trim(),
+            profile: profileSelect ? profileSelect.value : "balanced",
+            max_ntd: 30
+          };
+          let jobId = Math.random().toString(16).slice(2, 10);
+          if (gasUrl) {
+            try {
+              const r = await fetch(gasUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+              });
+              const d = await r.json().catch(() => null);
+              if (d && d.task && d.task.id) jobId = d.task.id;
+            } catch (_) {}
+          }
+          jobs.push({ id: jobId, code: st, status: "queued", created_at: new Date().toISOString() });
+        }
+        writeActiveJobs(jobs);
+        if (typeof modal.close === "function" && modal.open) modal.close();
+        else modal.removeAttribute("open");
+        showToast("已送入雲端背景佇列，可安心切換 App");
+        fetchOverviewState(true);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          renderBgBanner();
+          if (readActiveJobs().some((j) => j.status !== "complete")) {
+            fetchOverviewState(true);
+          }
+        }
+      });
+
+      setInterval(() => {
+        if (readActiveJobs().some((j) => j.status !== "complete")) {
+          fetchOverviewState(false);
+          renderBgBanner();
+        }
+      }, 15000);
+
+      renderBgBanner();
+    }
+
+    initAnalyzeCenter();
     initEvents();
     renderOverview();
     fetchOverviewState(false);
