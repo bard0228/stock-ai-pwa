@@ -1284,15 +1284,49 @@
     }
     .bg-task-banner {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 8px;
       padding: 12px 16px;
       margin-bottom: 14px;
       border-radius: 18px;
       font-size: 13px;
     }
     .bg-task-banner.hidden { display: none; }
+    .bg-task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .bg-task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bg-task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      color: var(--ink-1);
+    }
+    .btn-save-prefs {
+      width: 100%;
+      min-height: 44px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-1);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255, 255, 255, 0.88);
+      cursor: pointer;
+    }
     #analyzeModal .lg-modal-body {
       display: block;
       max-height: 74dvh;
@@ -1387,7 +1421,7 @@
       </div>
 
       <div class="header-actions">
-        <button id="btnOpenAnalyze" type="button" class="lg-btn btn-new-analyze">+ 新增分析</button>
+        <button id="btnOpenAnalyze" type="button" class="lg-btn btn-new-analyze">+ 股票分析</button>
         <button id="btnSyncNow" type="button" class="lg-btn lg-btn-reset sync-btn" aria-label="同步雲端資料">
           <span id="syncDot" class="sync-dot"></span>
           <span id="syncStatusText">已同步</span>
@@ -1430,8 +1464,11 @@
     </section>
 
     <div id="bgTaskBanner" class="lg-glass bg-task-banner hidden" role="status" aria-live="polite">
-      <span id="bgTaskBannerText">背景分析執行中（可安全切換 App）</span>
-      <button id="btnClearBgTasks" type="button" class="lg-btn btn-probe">清除已完成</button>
+      <div class="bg-task-head">
+        <span id="bgTaskBannerText">背景分析執行中（可安全切換 App）</span>
+        <button id="btnClearBgTasks" type="button" class="lg-btn btn-probe">清除已完成</button>
+      </div>
+      <div id="bgTaskList" class="bg-task-list"></div>
     </div>
 
     <section id="mainPanel" class="lg-glass">
@@ -1666,6 +1703,10 @@
             <label class="analyze-label" for="gasUrlInput">GAS 雲端橋接網址（選填，用於背景佇列派發）</label>
             <input id="gasUrlInput" type="url" class="analyze-input" placeholder="https://script.google.com/macros/s/.../exec" />
           </div>
+
+          <button id="btnSaveAnalyzePrefs" type="button" class="lg-btn btn-save-prefs">
+            儲存設定（固定目前模型與檔位）
+          </button>
 
           <button id="btnSubmitAnalyze" type="button" class="btn-submit-primary" disabled>
             確認送出背景分析（請先完成連線測試）
@@ -3049,13 +3090,52 @@
 
       if (!modal || !submitBtn) return;
 
+      const btnSavePrefs = document.getElementById("btnSaveAnalyzePrefs");
+      const bgTaskList = document.getElementById("bgTaskList");
       const LS_JOBS_KEY = "stock_ai_active_jobs";
       const LS_GKEY = "stock_ai_gemini_probe_key";
+      const LS_PREFS_KEY = "stock_ai_analyze_prefs";
       let analysisReady = false;
       let translateReady = true;
 
       if (keyInput) keyInput.value = localStorage.getItem(LS_GKEY) || "";
       if (gasInput) gasInput.value = state.gasUrl || "";
+
+      function loadSavedPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || "null");
+          if (!p) return;
+          if (apSelect && p.analysis_provider) apSelect.value = p.analysis_provider;
+          if (apModelInput && p.analysis_model) apModelInput.value = p.analysis_model;
+          if (tpSelect && p.translate_provider) tpSelect.value = p.translate_provider;
+          if (tpModelInput && p.translate_model) tpModelInput.value = p.translate_model;
+          if (profileSelect && p.profile) profileSelect.value = p.profile;
+          if (gasInput && p.gas_url) {
+            gasInput.value = p.gas_url;
+            state.gasUrl = p.gas_url;
+          }
+        } catch (_) {}
+      }
+
+      function saveCurrentPrefs() {
+        const prefs = {
+          analysis_provider: apSelect ? apSelect.value : "gemini",
+          analysis_model: apModelInput ? apModelInput.value.trim() : "",
+          translate_provider: tpSelect ? tpSelect.value : "openrouter",
+          translate_model: tpModelInput ? tpModelInput.value.trim() : "",
+          profile: profileSelect ? profileSelect.value : "balanced",
+          gas_url: gasInput ? gasInput.value.trim() : ""
+        };
+        try {
+          localStorage.setItem(LS_PREFS_KEY, JSON.stringify(prefs));
+          if (prefs.gas_url) {
+            state.gasUrl = prefs.gas_url;
+            localStorage.setItem("stock_ai_gas_url", prefs.gas_url);
+          }
+        } catch (_) {}
+      }
+
+      loadSavedPrefs();
 
       function readActiveJobs() {
         try {
@@ -3069,11 +3149,20 @@
         renderBgBanner();
       }
 
+      function formatElapsed(createdIso) {
+        const ms = Math.max(0, Date.now() - new Date(createdIso || Date.now()).getTime());
+        const sec = Math.floor(ms / 1000);
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return m > 0 ? `${m} 分 ${s} 秒` : `${s} 秒`;
+      }
+
       function renderBgBanner() {
         if (!bgBanner || !bgBannerText) return;
         const jobs = readActiveJobs();
         if (!jobs.length) {
           bgBanner.classList.add("hidden");
+          if (bgTaskList) bgTaskList.innerHTML = "";
           return;
         }
         const recordCodes = new Set((state.records || []).map((r) => String(r.code || r.stock || "").toUpperCase()));
@@ -3096,6 +3185,18 @@
           bgBannerText.textContent = `背景分析中 (${activeCount} 檔：${names}) — 可安心切換其他 App，完成後自動同步`;
         } else {
           bgBannerText.textContent = `背景分析已全數完成（${doneCount} 檔）`;
+        }
+        if (bgTaskList) {
+          bgTaskList.innerHTML = updated.map((j) => {
+            const elapsed = formatElapsed(j.created_at);
+            let statusDesc = "雲端排隊中 (queued)";
+            if (j.status === "complete") statusDesc = "已完成 ✓";
+            else if (j.status === "analyzing") statusDesc = "T-K-Q 模型分析中";
+            else if (j.delivered === "local") statusDesc = "僅本機暫存（尚未設定 GAS 網址，不會送往雲端）";
+            else if (j.delivered === "gas_error") statusDesc = "GAS 派發失敗（請檢查 GAS 網址）";
+            else if (j.delivered === "gas") statusDesc = "已送達 GAS 雲端佇列（待排程執行）";
+            return `<div class="bg-task-item"><span><strong>${escapeHtml(j.code)}</strong> · ${escapeHtml(statusDesc)}</span><span class="num-col tabular-nums">已耗時 ${escapeHtml(elapsed)}</span></div>`;
+          }).join("");
         }
       }
 
@@ -3191,8 +3292,10 @@
 
       if (btnOpen) {
         btnOpen.addEventListener("click", () => {
+          loadSavedPrefs();
           syncProviderUI("analysis");
           syncProviderUI("translate");
+          loadSavedPrefs();
           if (typeof modal.showModal === "function") {
             if (!modal.open) modal.showModal();
           } else {
@@ -3204,6 +3307,12 @@
         btnClose.addEventListener("click", () => {
           if (typeof modal.close === "function" && modal.open) modal.close();
           else modal.removeAttribute("open");
+        });
+      }
+      if (btnSavePrefs) {
+        btnSavePrefs.addEventListener("click", () => {
+          saveCurrentPrefs();
+          showToast("模型與檔位設定已儲存");
         });
       }
       if (stockInput) stockInput.addEventListener("input", updateSubmitGate);
@@ -3225,19 +3334,17 @@
 
       if (btnClearBg) {
         btnClearBg.addEventListener("click", () => {
-          const left = readActiveJobs().filter((j) => j.status !== "complete");
-          writeActiveJobs(left);
+          const jobs = readActiveJobs();
+          const left = jobs.filter((j) => j.status !== "complete" && j.delivered !== "local" && j.delivered !== "gas_error");
+          writeActiveJobs(left.length === jobs.length ? [] : left);
         });
       }
 
       submitBtn.addEventListener("click", async () => {
         const rawStocks = (stockInput.value || "").split(/[,，\s]+/).map((s) => s.trim().toUpperCase()).filter(Boolean);
         if (!rawStocks.length) return;
+        saveCurrentPrefs();
         const gasUrl = (gasInput && gasInput.value.trim()) || state.gasUrl;
-        if (gasUrl) {
-          state.gasUrl = gasUrl;
-          try { localStorage.setItem("stock_ai_gas_url", gasUrl); } catch (_) {}
-        }
         submitBtn.disabled = true;
         submitBtn.textContent = "派發背景任務中...";
         const jobs = readActiveJobs();
@@ -3252,6 +3359,7 @@
             max_ntd: 30
           };
           let jobId = Math.random().toString(16).slice(2, 10);
+          let delivered = gasUrl ? "gas_error" : "local";
           if (gasUrl) {
             try {
               const r = await fetch(gasUrl, {
@@ -3260,15 +3368,18 @@
                 body: JSON.stringify(payload)
               });
               const d = await r.json().catch(() => null);
-              if (d && d.task && d.task.id) jobId = d.task.id;
+              if (d && d.ok && d.task && d.task.id) {
+                jobId = d.task.id;
+                delivered = "gas";
+              }
             } catch (_) {}
           }
-          jobs.push({ id: jobId, code: st, status: "queued", created_at: new Date().toISOString() });
+          jobs.push({ id: jobId, code: st, status: "queued", delivered, created_at: new Date().toISOString() });
         }
         writeActiveJobs(jobs);
         if (typeof modal.close === "function" && modal.open) modal.close();
         else modal.removeAttribute("open");
-        showToast("已送入雲端背景佇列，可安心切換 App");
+        showToast(gasUrl ? "已送達 GAS 雲端佇列，可安心切換 App" : "尚未設定 GAS 網址，已暫存於本機提示");
         fetchOverviewState(true);
       });
 
@@ -3283,8 +3394,13 @@
 
       setInterval(() => {
         if (readActiveJobs().some((j) => j.status !== "complete")) {
-          fetchOverviewState(false);
           renderBgBanner();
+        }
+      }, 5000);
+
+      setInterval(() => {
+        if (readActiveJobs().some((j) => j.status !== "complete")) {
+          fetchOverviewState(false);
         }
       }, 15000);
 
