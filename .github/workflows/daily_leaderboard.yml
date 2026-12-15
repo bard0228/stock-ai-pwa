@@ -62,11 +62,14 @@ jobs:
           python scripts/generate_leaderboard.py --market "${{ steps.target.outputs.market }}"
 
       - name: Backfill Google Sheet S-X outcomes
-        if: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON != '' }}
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
         run: |
-          python scripts/backfill_sheet_outcomes.py --apply
+          if [ -n "$GOOGLE_SERVICE_ACCOUNT_JSON" ]; then
+            python scripts/backfill_sheet_outcomes.py --apply
+          else
+            echo "GOOGLE_SERVICE_ACCOUNT_JSON not configured; skipping S-X backfill."
+          fi
 
       - name: Commit and push updated leaderboard.json
         run: |

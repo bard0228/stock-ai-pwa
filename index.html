@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/liquid-glass-kit.css?v=lg1" />
+  <link rel="stylesheet" href="./css/liquid-glass-kit.css?v=lg3" />
   <style>
     :root {
       --bg-base: #f0f3f8;
@@ -1282,6 +1282,12 @@
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.92), 0 6px 18px -4px rgba(60, 74, 92, 0.10);
       cursor: pointer;
     }
+    .cards-stack.is-enter-right {
+      animation: lg-slide-from-right 0.34s var(--ease-spring) both;
+    }
+    .cards-stack.is-enter-left {
+      animation: lg-slide-from-left 0.34s var(--ease-spring) both;
+    }
     .bg-task-banner {
       display: flex;
       flex-direction: column;
@@ -1524,11 +1530,12 @@
 
     <section id="mainPanel" class="lg-optical" data-og="surface">
       <div class="toolbar-shell">
-        <div class="tab-switch-bar" role="tablist" aria-label="功能切換">
-          <button id="tabBtnResults" type="button" role="tab" aria-selected="true" class="lg-btn tab-btn is-active">
+        <div id="segMainTab" class="lg-seg-wrap" style="--seg-count:2" role="tablist" aria-label="功能切換">
+          <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 2)"></div>
+          <button id="tabBtnResults" type="button" role="tab" aria-selected="true" class="lg-seg-btn is-active" data-val="results">
             分析結果
           </button>
-          <button id="tabBtnLeaderboard" type="button" role="tab" aria-selected="false" class="lg-btn tab-btn">
+          <button id="tabBtnLeaderboard" type="button" role="tab" aria-selected="false" class="lg-seg-btn" data-val="leaderboard">
             股市排行榜
           </button>
         </div>
@@ -1557,7 +1564,7 @@
 
           <div class="filter-grid">
             <div class="dropdown-anchor" id="filterMarketAnchor">
-              <button type="button" class="lg-btn filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <button type="button" class="lg-btn filter-trigger" data-lg-press aria-haspopup="listbox" aria-expanded="false">
                 <span id="filterMarketLabel" class="filter-trigger-label">全部市場</span>
                 <svg class="lg-icon-xs chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
@@ -1566,7 +1573,7 @@
             </div>
 
             <div class="dropdown-anchor" id="filterRatingAnchor">
-              <button type="button" class="lg-btn filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <button type="button" class="lg-btn filter-trigger" data-lg-press aria-haspopup="listbox" aria-expanded="false">
                 <span id="filterRatingLabel" class="filter-trigger-label">全部評級</span>
                 <svg class="lg-icon-xs chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
@@ -1575,7 +1582,7 @@
             </div>
 
             <div class="dropdown-anchor" id="filterSortAnchor">
-              <button type="button" class="lg-btn filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <button type="button" class="lg-btn filter-trigger" data-lg-press aria-haspopup="listbox" aria-expanded="false">
                 <span id="filterSortLabel" class="filter-trigger-label">最新日期</span>
                 <svg class="lg-icon-xs chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
@@ -1586,11 +1593,12 @@
         </div>
 
         <div id="leaderboardToolbar" class="leaderboard-toolbar hidden">
-          <div class="lb-market-switch">
-            <button id="lbMarketBtnTW" type="button" class="lg-btn lb-market-btn is-active">
+          <div id="segLbMarket" class="lg-seg-wrap" style="--seg-count:2; flex:1;" role="tablist" aria-label="排行榜市場切換">
+            <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 2)"></div>
+            <button id="lbMarketBtnTW" type="button" role="tab" aria-selected="true" class="lg-seg-btn is-active" data-val="TW">
               台股 Top 10
             </button>
-            <button id="lbMarketBtnUS" type="button" class="lg-btn lb-market-btn">
+            <button id="lbMarketBtnUS" type="button" role="tab" aria-selected="false" class="lg-seg-btn" data-val="US">
               美股 Top 10
             </button>
           </div>
@@ -1828,6 +1836,31 @@
       segSyncers.forEach((fn) => fn());
       window.dispatchEvent(new Event('resize'));
     };
+
+    const segMainEl = document.getElementById('segMainTab');
+    if (segMainEl) {
+      const mainCtrl = attachLiquidSegmented(segMainEl, (idx) => {
+        if (typeof window.setActiveTab === 'function') {
+          window.setActiveTab(idx === 1 ? 'leaderboard' : 'results', true);
+        }
+      });
+      window.__lgSyncMainTab = (isLb) => {
+        if (mainCtrl && typeof mainCtrl.select === 'function') mainCtrl.select(isLb ? 1 : 0);
+      };
+    }
+
+    const segLbEl = document.getElementById('segLbMarket');
+    if (segLbEl) {
+      const lbCtrl = attachLiquidSegmented(segLbEl, (idx) => {
+        if (typeof window.setLeaderboardMarket === 'function') {
+          window.setLeaderboardMarket(idx === 1 ? 'US' : 'TW', true);
+        }
+      });
+      window.__lgSyncLbMarket = (isUs) => {
+        if (lbCtrl && typeof lbCtrl.select === 'function') lbCtrl.select(isUs ? 1 : 0);
+        window.dispatchEvent(new Event('resize'));
+      };
+    }
   </script>
 
   <script>
@@ -2326,7 +2359,15 @@
       }
     }
 
-    function setActiveTab(tab) {
+    function triggerSlideEnter(el, dir) {
+      if (!el) return;
+      el.classList.remove("is-enter-right", "is-enter-left");
+      void el.offsetWidth;
+      el.classList.add(dir === "right" ? "is-enter-right" : "is-enter-left");
+    }
+
+    function setActiveTab(tab, fromSeg) {
+      const prevTab = state.activeTab;
       state.activeTab = tab === "leaderboard" ? "leaderboard" : "results";
       const btnRes = document.getElementById("tabBtnResults");
       const btnLb = document.getElementById("tabBtnLeaderboard");
@@ -2342,28 +2383,49 @@
         btnRes.classList.toggle("is-active", !isLb);
         btnLb.classList.toggle("is-active", isLb);
       }
+      if (!fromSeg && typeof window.__lgSyncMainTab === "function") {
+        window.__lgSyncMainTab(isLb);
+      }
       if (resBar) resBar.classList.toggle("hidden", isLb);
       if (lbBar) lbBar.classList.toggle("hidden", !isLb);
       if (resBox) resBox.classList.toggle("hidden", isLb);
       if (lbBox) lbBox.classList.toggle("hidden", !isLb);
-      closeAllDropdowns();
       if (isLb) {
+        triggerSlideEnter(lbBox, "right");
         renderLeaderboard();
         if (!state.leaderboard) fetchLeaderboard();
+        if (typeof window.__lgSyncLbMarket === "function") {
+          requestAnimationFrame(() => window.__lgSyncLbMarket(state.leaderboardMarket === "US"));
+        }
+      } else if (prevTab !== "results") {
+        triggerSlideEnter(resBox, "left");
       }
+      closeAllDropdowns();
     }
+    window.setActiveTab = setActiveTab;
 
-    function setLeaderboardMarket(market) {
+    function setLeaderboardMarket(market, fromSeg) {
+      const prevMkt = state.leaderboardMarket;
       state.leaderboardMarket = market === "US" ? "US" : "TW";
       const btnTw = document.getElementById("lbMarketBtnTW");
       const btnUs = document.getElementById("lbMarketBtnUS");
+      const lbBox = document.getElementById("leaderboardContainer");
       const isUs = state.leaderboardMarket === "US";
       if (btnTw && btnUs) {
+        btnTw.setAttribute("aria-selected", String(!isUs));
+        btnUs.setAttribute("aria-selected", String(isUs));
         btnTw.classList.toggle("is-active", !isUs);
         btnUs.classList.toggle("is-active", isUs);
       }
+      if (!fromSeg && typeof window.__lgSyncLbMarket === "function") {
+        window.__lgSyncLbMarket(isUs);
+      }
       renderLeaderboard();
+      if (prevMkt !== state.leaderboardMarket) {
+        triggerSlideEnter(lbBox, isUs ? "right" : "left");
+      }
     }
+    window.setLeaderboardMarket = setLeaderboardMarket;
 
     function jumpToAnalysisCard(code, recordId) {
       state.filterQuery = "";
@@ -3167,7 +3229,7 @@
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register("./sw.js?v=cake9").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=cake10").then((reg) => {
           reg.update();
         }).catch(() => {});
       }
