@@ -105,13 +105,14 @@ jobs:
         id: venv-cache
         with:
           path: /tmp/kit_root/stock_ai_kit/tradingagents/.venv
-          key: kit-venv-v1-${{ hashFiles('/tmp/kit_root/stock_ai_kit/requirements-*.txt') }}
+          key: kit-venv-v2-${{ hashFiles('/tmp/kit_root/stock_ai_kit/requirements-*.txt') }}
 
       - name: Install Python dependencies
         if: steps.venv-cache.outputs.cache-hit != 'true'
         run: |
           python -m venv /tmp/kit_root/stock_ai_kit/tradingagents/.venv
           /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu \
+            google-auth google-api-python-client \
             -r /tmp/kit_root/stock_ai_kit/requirements-tradingagents.txt \
             -r /tmp/kit_root/stock_ai_kit/requirements-kronos.txt
           ln -sfn /tmp/kit_root/stock_ai_kit/tradingagents/.venv /tmp/kit_root/stock_ai_kit/kronos/.venv
