@@ -71,15 +71,15 @@ jobs:
             echo "GOOGLE_SERVICE_ACCOUNT_JSON not configured; skipping S-X backfill."
           fi
 
-      - name: Commit and push updated leaderboard.json
+      - name: Commit and push updated leaderboard.json and qlib_ranks
         run: |
-          if git diff --quiet leaderboard.json; then
-            echo "No changes to leaderboard.json"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add leaderboard.json
-          git commit -m "chore(leaderboard): auto-update ${{ steps.target.outputs.market }} Top 10"
+          git add leaderboard.json qlib_ranks/ 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes to leaderboard.json or qlib_ranks/"
+            exit 0
+          fi
+          git commit -m "chore(leaderboard): auto-update ${{ steps.target.outputs.market }} Top 10 & Qlib ranks"
           git pull --rebase origin main || true
           git push origin main

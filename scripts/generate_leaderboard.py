@@ -376,6 +376,7 @@ def build_market_board(
         [{k: c["metrics"][k] for k, _ in ALPHA158_SPEC} for c in candidates]
     )
     alpha_scores = np.zeros(n_elig, dtype=float)
+    factor_contribs: dict[str, np.ndarray] = {}
     for fname, weight in ALPHA158_SPEC:
         col = factor_df[fname].astype(float)
         mean = float(col.mean())
@@ -384,13 +385,38 @@ def build_market_board(
             z = np.clip((col.values - mean) / std, -3.0, 3.0)
         else:
             z = np.zeros(n_elig, dtype=float)
-        alpha_scores += weight * z
+        contrib = weight * z
+        factor_contribs[fname] = contrib
+        alpha_scores += contrib
 
     for i, c in enumerate(candidates):
         c["alpha_score"] = float(alpha_scores[i])
+        contribs = [
+            {
+                "factor": fname,
+                "direction": "bullish" if float(factor_contribs[fname][i]) >= 0 else "bearish",
+                "shap": round(float(factor_contribs[fname][i]), 4),
+            }
+            for fname, _ in ALPHA158_SPEC
+        ]
+        contribs.sort(key=lambda x: abs(x["shap"]), reverse=True)
+        c["top_factors"] = contribs[:3]
 
     # 依 alpha_score 降冪、ROC20 降冪排序
     candidates.sort(key=lambda x: (x["alpha_score"], x["metrics"]["ROC20"]), reverse=True)
+
+    qlib_ranks: dict[str, dict] = {}
+    for idx, c in enumerate(candidates):
+        rank = idx + 1
+        yf_sym = c["yf"]
+        percentile = round(100.0 * (n_elig - rank) / (n_elig - 1), 1) if n_elig > 1 else 100.0
+        qlib_ranks[yf_sym] = {
+            "percentile": percentile,
+            "market_rank": f"{rank}/{n_elig}",
+            "date": str(market_trade_date),
+            "alpha_score": round(c["alpha_score"], 4),
+            "top_factors": c["top_factors"],
+        }
 
     top10_rows = []
     for idx, c in enumerate(candidates[:10]):
@@ -425,6 +451,7 @@ def build_market_board(
         "eligible_count": n_elig,
         "updated_at": now_iso,
         "top10": top10_rows,
+        "_qlib_ranks": qlib_ranks,
     }
 
 
@@ -432,6 +459,7 @@ def main():
     parser = argparse.ArgumentParser(description="生成台美股 Q 模型橫斷面 Top 10 排行榜 JSON")
     parser.add_argument("--market", choices=["TW", "US", "ALL"], default="ALL", help="指定更新市場")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="輸出 JSON 路徑")
+    parser.add_argument("--qlib-dir", type=Path, default=None, help="Qlib 全市場排名輸出目錄（預設為 out 同層 qlib_ranks/）")
     parser.add_argument("--allow-intraday", action="store_true", help="測試模式：允許納入尚未收盤之當日 K 線")
     args = parser.parse_args()
 
@@ -446,13 +474,20 @@ def main():
 
     name_map = load_name_map()
     targets = ["TW", "US"] if args.market == "ALL" else [args.market]
+    qlib_dir = args.qlib_dir or (args.out.parent / "qlib_ranks")
     updated_any = False
 
     for mk in targets:
         board = build_market_board(mk, name_map, allow_intraday=args.allow_intraday)
         if board is not None:
+            qlib_ranks = board.pop("_qlib_ranks", None)
             existing["markets"][mk] = board
             updated_any = True
+            if qlib_ranks:
+                qlib_dir.mkdir(parents=True, exist_ok=True)
+                qfile = qlib_dir / ("tw_quant_ranks.json" if mk == "TW" else "us_quant_ranks.json")
+                qfile.write_text(json.dumps(qlib_ranks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                print(f"✅ 已寫入 Qlib 排名檔 {qfile}（{len(qlib_ranks)} 檔）", flush=True)
 
     if not updated_any and not existing["markets"]:
         print("[ERROR] 無任何市場成功產生榜單。", file=sys.stderr)

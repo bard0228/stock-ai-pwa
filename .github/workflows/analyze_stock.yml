@@ -123,9 +123,12 @@ jobs:
             -r /tmp/kit_root/stock_ai_kit/requirements-kronos.txt
           /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/pip install -q --no-deps -e /tmp/kit_root/stock_ai_kit/tradingagents
 
-      - name: Ensure kronos venv symlink & preflight check
+      - name: Ensure kronos venv symlink, Qlib ranks & preflight check
         run: |
           ln -sfn /tmp/kit_root/stock_ai_kit/tradingagents/.venv /tmp/kit_root/stock_ai_kit/kronos/.venv
+          mkdir -p /tmp/kit_root/stock_ai_kit/qlib-tw/output
+          cp -f "${{ github.workspace }}"/qlib_ranks/*.json /tmp/kit_root/stock_ai_kit/qlib-tw/output/ 2>/dev/null || true
+          ls -lh /tmp/kit_root/stock_ai_kit/qlib-tw/output/
           /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python -c "import langchain_core, tradingagents, yfinance, langgraph, torch, pandas, matplotlib, markdown, googleapiclient; print('PREFLIGHT_OK')"
 
       - name: Run T-K-Q Stock Analysis Pipeline
