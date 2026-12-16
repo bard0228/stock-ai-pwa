@@ -163,6 +163,7 @@ jobs:
               media = MediaIoBaseUpload(io.BytesIO(raw), mimetype="application/json", resumable=False)
               svc.files().update(fileId=QUEUE_FILE_ID, media_body=media).execute()
 
+          svc = get_drive()
           stocks_in = os.environ.get("INPUT_STOCKS", "").strip()
           if stocks_in:
               req = [{"stock": s.strip()} for s in stocks_in.split(",") if s.strip()]
@@ -176,9 +177,22 @@ jobs:
                   "--max-ntd", os.environ.get("INPUT_MAX_NTD") or "30",
                   "--requests-json", json.dumps(req, ensure_ascii=False),
               ]
-              sys.exit(subprocess.call(cmd))
+              rc = subprocess.call(cmd)
+              if svc:
+                  try:
+                      qdata = read_queue(svc)
+                      target_codes = {s["stock"].split(".")[0].upper() for s in req}
+                      for t in reversed(qdata.get("queue", [])):
+                          code = str(t.get("code") or t.get("stock") or "").split(".")[0].upper()
+                          if code in target_codes and t.get("status") in ("queued", "analyzing"):
+                              t["status"] = "complete" if rc == 0 else "failed"
+                              if rc != 0:
+                                  t["error"] = f"Actions exit {rc}"
+                      write_queue(svc, qdata)
+                  except Exception as ex:
+                      print(f"Warn: failed updating queue.json: {ex}")
+              sys.exit(rc)
 
-          svc = get_drive()
           if not svc:
               print("No INPUT_STOCKS and no GOOGLE_SERVICE_ACCOUNT_JSON; skip.")
               sys.exit(0)
@@ -205,5 +219,7 @@ jobs:
               ]
               rc = subprocess.call(cmd)
               t["status"] = "complete" if rc == 0 else "failed"
+              if rc != 0:
+                  t["error"] = f"Actions exit {rc}"
               write_queue(svc, qdata)
           PY

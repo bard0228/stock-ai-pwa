@@ -1,8 +1,9 @@
-const CACHE_NAME = 'stock-ai-cake-v9';
+const CACHE_NAME = 'stock-ai-cake-v11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './css/liquid-glass-kit.css',
+  './js/optical-glass.js',
   './js/android-overscroll.js',
   './overview.json',
   './leaderboard.json',
@@ -42,8 +43,11 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // API 或 GAS 請求一律走網路
-  if (url.pathname.startsWith('/api/') || url.hostname.includes('script.google.com')) {
+  // 跨網域請求（包含 GAS、Gemini、Google Fonts）一律交由瀏覽器原生處理，避免 302 重導向異常
+  if (url.origin !== self.location.origin) return;
+
+  // 本地 API 請求一律走網路
+  if (url.pathname.startsWith('/api/')) {
     event.respondWith(
       fetch(req).catch(() => new Response(JSON.stringify({ ok: false, offline: true }), {
         headers: { 'Content-Type': 'application/json' }

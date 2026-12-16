@@ -3006,6 +3006,7 @@
         syncText.textContent = "同步中";
       }
 
+      let gotPrimary = false;
       // 1. GitHub Pages 靜態 overview.json
       try {
         const res = await fetch(`./overview.json?t=${Date.now()}`, { cache: "no-store" });
@@ -3015,40 +3016,42 @@
             state.records = data.records;
             renderOverview();
           }
-          if (syncDot && syncText) {
-            syncDot.classList.remove("is-syncing");
-            syncText.textContent = "已同步";
-          }
-          return;
+          gotPrimary = true;
         }
       } catch (_) {}
 
       // 2. 本地 server.py API 支援（含 queue.json 與 overview.json 契約）
-      try {
-        const res = await fetch(`./api/overview${forceSync ? "?sync=1" : ""}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.overview && Array.isArray(data.overview.records) && data.overview.records.length > 0) {
-            state.records = data.overview.records;
-            renderOverview();
+      if (!gotPrimary) {
+        try {
+          const res = await fetch(`./api/overview${forceSync ? "?sync=1" : ""}`, { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.overview && Array.isArray(data.overview.records) && data.overview.records.length > 0) {
+              state.records = data.overview.records;
+              renderOverview();
+            }
+            if (Array.isArray(data.queue)) {
+              state.gasQueue = data.queue;
+              if (typeof window.__lgRenderBgBanner === "function") window.__lgRenderBgBanner();
+            }
+            gotPrimary = true;
           }
-          if (syncDot && syncText) {
-            syncDot.classList.remove("is-syncing");
-            syncText.textContent = "已連線";
-          }
-          return;
-        }
-      } catch (_) {}
+        } catch (_) {}
+      }
 
-      // 3. Google Apps Script 橋接備援
+      // 3. Google Apps Script 橋接即時佇列與備援總覽（有設 gasUrl 一律輪詢）
       if (state.gasUrl) {
         try {
           const res = await fetch(`${state.gasUrl}?action=overview`, { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (data && data.overview && Array.isArray(data.overview.records)) {
+            if (data && data.overview && Array.isArray(data.overview.records) && data.overview.records.length > 0) {
               state.records = data.overview.records;
               renderOverview();
+            }
+            if (data && Array.isArray(data.queue)) {
+              state.gasQueue = data.queue;
+              if (typeof window.__lgRenderBgBanner === "function") window.__lgRenderBgBanner();
             }
             if (syncDot && syncText) {
               syncDot.classList.remove("is-syncing");
@@ -3229,7 +3232,7 @@
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register("./sw.js?v=cake10").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=cake11").then((reg) => {
           reg.update();
         }).catch(() => {});
       }
@@ -3354,42 +3357,83 @@
           return;
         }
         const recordCodes = new Set((state.records || []).map((r) => String(r.code || r.stock || "").toUpperCase()));
+        const gasQueue = Array.isArray(state.gasQueue) ? state.gasQueue : [];
+        const byId = new Map(gasQueue.map((q) => [String(q.id || ""), q]));
+        const byCode = new Map();
+        for (const q of gasQueue) {
+          const c = String(q.code || q.stock || "").toUpperCase();
+          if (c) byCode.set(c, q);
+        }
+
         let activeCount = 0;
+        let failedCount = 0;
+        let doneCount = 0;
         const updated = jobs.map((j) => {
           const code = String(j.code || "").toUpperCase();
-          if (j.status !== "complete" && recordCodes.has(code) && j.markSyncedByOverview) {
-            return { ...j, status: "complete" };
+          const remote = byId.get(String(j.id || "")) || byCode.get(code);
+          let nextStatus = j.status;
+          let nextErr = j.error || "";
+          if (remote && remote.status) {
+            if (remote.status === "failed" || remote.status === "complete" || remote.status === "cancelled" || remote.status === "analyzing") {
+              nextStatus = remote.status === "cancelled" ? "failed" : remote.status;
+              if (remote.error) nextErr = remote.error;
+              else if (remote.status === "cancelled") nextErr = "已取消";
+            }
           }
-          if (j.status !== "complete" && j.status !== "failed") activeCount++;
-          return j;
+          if (nextStatus !== "complete" && nextStatus !== "failed" && recordCodes.has(code) && j.markSyncedByOverview) {
+            nextStatus = "complete";
+          }
+          if (nextStatus === "complete") doneCount++;
+          else if (nextStatus === "failed") failedCount++;
+          else activeCount++;
+          return (nextStatus !== j.status || nextErr !== (j.error || "")) ? { ...j, status: nextStatus, error: nextErr } : j;
         });
+
         if (JSON.stringify(updated) !== JSON.stringify(jobs)) {
           try { localStorage.setItem(LS_JOBS_KEY, JSON.stringify(updated)); } catch (_) {}
         }
-        const doneCount = updated.length - activeCount;
+
         bgBanner.classList.remove("hidden");
         if (activeCount > 0) {
-          const names = updated.filter((j) => j.status !== "complete").map((j) => j.code).join(", ");
+          const names = updated.filter((j) => j.status !== "complete" && j.status !== "failed").map((j) => j.code).join(", ");
           bgBannerText.textContent = `背景分析中 (${activeCount} 檔：${names}) — 可安心切換其他 App，完成後自動同步`;
+        } else if (failedCount > 0) {
+          bgBannerText.textContent = `背景分析已結束（完成 ${doneCount} 檔、失敗 ${failedCount} 檔）`;
         } else {
           bgBannerText.textContent = `背景分析已全數完成（${doneCount} 檔）`;
         }
+
         if (bgTaskList) {
           bgTaskList.innerHTML = updated.map((j) => {
             const elapsed = formatElapsed(j.created_at);
             let statusDesc = "雲端排隊中 (queued)";
-            if (j.status === "complete") statusDesc = "已完成 ✓";
-            else if (j.status === "analyzing") statusDesc = "T-K-Q 模型分析中";
-            else if (j.delivered === "local") statusDesc = "僅本機暫存（尚未設定 GAS 網址，不會送往雲端）";
-            else if (j.delivered === "gas_error") statusDesc = "GAS 派發失敗（請檢查 GAS 網址）";
-            else if (j.delivered === "gas") statusDesc = "已送達 GAS 雲端佇列（待排程執行）";
-            return `<div class="bg-task-item"><span><strong>${escapeHtml(j.code)}</strong> · ${escapeHtml(statusDesc)}</span><div class="bg-task-right"><span class="num-col tabular-nums">已耗時 ${escapeHtml(elapsed)}</span><button type="button" class="btn-stop-task" data-stop-id="${escapeHtml(j.id)}">停止</button></div></div>`;
+            let timeLabel = `已耗時 ${elapsed}`;
+            let btnLabel = "停止";
+            if (j.status === "complete") {
+              statusDesc = "已完成 ✓";
+              timeLabel = "已完成";
+              btnLabel = "移除";
+            } else if (j.status === "failed") {
+              statusDesc = `分析失敗（${j.error || "請檢查 Actions 日誌"}）`;
+              timeLabel = "已停止";
+              btnLabel = "移除";
+            } else if (j.status === "analyzing") {
+              statusDesc = "T-K-Q 模型分析中";
+            } else if (j.delivered === "local") {
+              statusDesc = "僅本機暫存（尚未設定 GAS 網址，不會送往雲端）";
+            } else if (j.delivered === "gas_error") {
+              statusDesc = "GAS 派發失敗（請檢查 GAS 網址）";
+            } else if (j.delivered === "gas") {
+              statusDesc = "已送達 GAS 雲端佇列（待排程執行）";
+            }
+            return `<div class="bg-task-item"><span><strong>${escapeHtml(j.code)}</strong> · ${escapeHtml(statusDesc)}</span><div class="bg-task-right"><span class="num-col tabular-nums">${escapeHtml(timeLabel)}</span><button type="button" class="btn-stop-task" data-stop-id="${escapeHtml(j.id)}">${btnLabel}</button></div></div>`;
           }).join("");
           bgTaskList.querySelectorAll(".btn-stop-task").forEach((btn) => {
             btn.addEventListener("click", () => stopJobById(btn.getAttribute("data-stop-id")));
           });
         }
       }
+      window.__lgRenderBgBanner = renderBgBanner;
 
       function updateSubmitGate() {
         const hasStock = Boolean(stockInput && stockInput.value.trim());
