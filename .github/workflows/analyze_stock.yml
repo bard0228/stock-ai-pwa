@@ -134,6 +134,8 @@ jobs:
           INPUT_TM: ${{ github.event.inputs.translate_model }}
           INPUT_PROFILE: ${{ github.event.inputs.profile }}
           INPUT_MAX_NTD: ${{ github.event.inputs.max_ntd }}
+          PWA_REPORTS_DIR: ${{ github.workspace }}/reports
+          PWA_OVERVIEW_PATH: ${{ github.workspace }}/overview.json
           CLOUD_SYNC: '1'
         run: |
           /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python - <<'PY'
@@ -246,3 +248,16 @@ jobs:
                   t["error"] = err_msg
               write_queue(svc, qdata)
           PY
+
+      - name: Publish reports and overview.json to GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/ overview.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No report or overview changes to publish."
+            exit 0
+          fi
+          git commit -m "chore(reports): publish latest stock analysis reports & overview"
+          git pull --rebase origin main || true
+          git push origin main
