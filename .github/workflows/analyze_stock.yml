@@ -105,17 +105,22 @@ jobs:
         id: venv-cache
         with:
           path: /tmp/kit_root/stock_ai_kit/tradingagents/.venv
-          key: kit-venv-v2-${{ hashFiles('/tmp/kit_root/stock_ai_kit/requirements-*.txt') }}
+          key: kit-venv-v3-${{ hashFiles('/tmp/kit_root/stock_ai_kit/requirements-*.txt') }}
 
       - name: Install Python dependencies
         if: steps.venv-cache.outputs.cache-hit != 'true'
         run: |
           python -m venv /tmp/kit_root/stock_ai_kit/tradingagents/.venv
           /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu \
-            google-auth google-api-python-client \
+            google-auth google-api-python-client markdown matplotlib \
             -r /tmp/kit_root/stock_ai_kit/requirements-tradingagents.txt \
             -r /tmp/kit_root/stock_ai_kit/requirements-kronos.txt
+          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/pip install -q --no-deps -e /tmp/kit_root/stock_ai_kit/tradingagents
+
+      - name: Ensure kronos venv symlink & preflight check
+        run: |
           ln -sfn /tmp/kit_root/stock_ai_kit/tradingagents/.venv /tmp/kit_root/stock_ai_kit/kronos/.venv
+          /tmp/kit_root/stock_ai_kit/tradingagents/.venv/bin/python -c "import langchain_core, tradingagents, yfinance, langgraph, torch, pandas, matplotlib, markdown, googleapiclient; print('PREFLIGHT_OK')"
 
       - name: Run T-K-Q Stock Analysis Pipeline
         env:
@@ -163,6 +168,24 @@ jobs:
               media = MediaIoBaseUpload(io.BytesIO(raw), mimetype="application/json", resumable=False)
               svc.files().update(fileId=QUEUE_FILE_ID, media_body=media).execute()
 
+          def run_capture(cmd):
+              p = subprocess.run(cmd, text=True, capture_output=True)
+              if p.stdout:
+                  print(p.stdout, end="")
+              if p.stderr:
+                  print(p.stderr, end="", file=sys.stderr)
+              err_msg = f"Actions exit {p.returncode}"
+              if p.returncode != 0:
+                  lines = [l.strip() for l in (p.stdout + "\n" + p.stderr).splitlines() if l.strip()]
+                  for l in reversed(lines):
+                      if "失敗階段：" in l:
+                          err_msg = l.split("｜見")[0][:80]
+                          break
+                  else:
+                      if lines:
+                          err_msg = lines[-1][:80]
+              return p.returncode, err_msg
+
           svc = get_drive()
           stocks_in = os.environ.get("INPUT_STOCKS", "").strip()
           if stocks_in:
@@ -177,7 +200,7 @@ jobs:
                   "--max-ntd", os.environ.get("INPUT_MAX_NTD") or "30",
                   "--requests-json", json.dumps(req, ensure_ascii=False),
               ]
-              rc = subprocess.call(cmd)
+              rc, err_msg = run_capture(cmd)
               if svc:
                   try:
                       qdata = read_queue(svc)
@@ -187,7 +210,7 @@ jobs:
                           if code in target_codes and t.get("status") in ("queued", "analyzing"):
                               t["status"] = "complete" if rc == 0 else "failed"
                               if rc != 0:
-                                  t["error"] = f"Actions exit {rc}"
+                                  t["error"] = err_msg
                       write_queue(svc, qdata)
                   except Exception as ex:
                       print(f"Warn: failed updating queue.json: {ex}")
@@ -217,9 +240,9 @@ jobs:
                   "--profile", str(t.get("profile") or "balanced"),
                   "--max-ntd", str(t.get("max_ntd") or 30),
               ]
-              rc = subprocess.call(cmd)
+              rc, err_msg = run_capture(cmd)
               t["status"] = "complete" if rc == 0 else "failed"
               if rc != 0:
-                  t["error"] = f"Actions exit {rc}"
+                  t["error"] = err_msg
               write_queue(svc, qdata)
           PY
