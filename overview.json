@@ -1,7 +1,27 @@
 {
-  "updated_at": "2026-12-16T06:53:15.014416+00:00",
+  "updated_at": "2026-12-16T08:45:15.068059+00:00",
   "count": 57,
   "records": [
+    {
+      "id": "0050_2026-12-16",
+      "code": "0050",
+      "yf": "0050.TW",
+      "name": "元大台灣50",
+      "market": "TW",
+      "trade_date": "2026-12-16",
+      "updated_at": "2026-12-16T08:45:15.068059+00:00",
+      "status": "done",
+      "rating": "減碼／偏低配（Underweight）",
+      "close": null,
+      "close_price": null,
+      "target_price": "82.0 元",
+      "stop_price": "82.0",
+      "stop_loss": "82.0",
+      "summary_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_summary.pdf",
+      "full_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_full.pdf",
+      "kronos_img_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_kronos.png",
+      "consensus_advice": "目標價 82.0 元｜停損 82.0"
+    },
     {
       "id": "2330_2026-12-15",
       "code": "2330",
