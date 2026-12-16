@@ -12,15 +12,26 @@
       "updated_at": "2026-12-16T08:45:15.068059+00:00",
       "status": "done",
       "rating": "減碼／偏低配（Underweight）",
-      "close": null,
+      "close": 86.5,
       "close_price": null,
       "target_price": "82.0 元",
-      "stop_price": "82.0",
+      "stop_price": "82.0 元（破位停損）",
       "stop_loss": "82.0",
       "summary_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_summary.pdf",
       "full_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_full.pdf",
-      "kronos_img_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_kronos.png",
-      "consensus_advice": "目標價 82.0 元｜停損 82.0"
+      "consensus_advice": "T 模型因外資連賣與均線空頭判偏空，K 模型看 20 日超賣反彈 +16.0% 偏多；建議逢反彈至 90.20～91.95 區間分批減碼 25%～35%，跌破 82.00 嚴格停損。",
+      "chg_1d_pct": 1.76,
+      "per": 22.62,
+      "rating_note": "戰術性分批減碼 25%～35%（反彈至 90.20～91.95 壓力區），守 82.00 追蹤停損",
+      "horizon": "1～3 個月",
+      "confirm_price": "日線收盤站穩 92.50 元",
+      "t_side": "偏空",
+      "k_side": "偏多",
+      "q_side": "中性",
+      "k_median_20d_pct": 16.0,
+      "q_percentile": null,
+      "consensus_badge": "【多空分歧・區間震盪觀望】",
+      "kronos_png_url": "https://bard0228.github.io/stock-ai-pwa/reports/0050_2026-12-16_kronos.png"
     },
     {
       "id": "2330_2026-12-15",
@@ -37,10 +48,10 @@
       "stop_loss": "2175 元",
       "summary_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_summary.pdf",
       "full_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_full.pdf",
-      "kronos_img_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_kronos.png",
       "consensus_advice": "目標價 1942 元｜停損 2175 元",
       "close": 2000.0,
-      "stop_price": "2175 元"
+      "stop_price": "2175 元",
+      "kronos_png_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_kronos.png"
     },
     {
       "id": "D_F0f7LlvGQYMWDz1ySjAA",
