@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stock-ai-cake-v11';
+const CACHE_NAME = 'stock-ai-cake-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

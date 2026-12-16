@@ -18,7 +18,9 @@
       "summary_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_summary.pdf",
       "full_pdf_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_full.pdf",
       "kronos_img_url": "https://bard0228.github.io/stock-ai-pwa/reports/2330_2026-12-15_kronos.png",
-      "consensus_advice": "目標價 1942 元｜停損 2175 元"
+      "consensus_advice": "目標價 1942 元｜停損 2175 元",
+      "close": 2000.0,
+      "stop_price": "2175 元"
     },
     {
       "id": "D_F0f7LlvGQYMWDz1ySjAA",

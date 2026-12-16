@@ -1272,10 +1272,12 @@
     }
     .btn-new-analyze {
       min-height: 48px;
-      padding: 0 16px;
+      padding: 0 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
       color: var(--ink-1);
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.36) 100%);
       border: 1px solid rgba(255, 255, 255, 0.85);
@@ -3039,13 +3041,13 @@
         } catch (_) {}
       }
 
-      // 3. Google Apps Script 橋接即時佇列與備援總覽（有設 gasUrl 一律輪詢）
+      // 3. Google Apps Script 橋接即時佇列（不覆蓋已載入的 GitHub Pages 最新 overview.json）
       if (state.gasUrl) {
         try {
           const res = await fetch(`${state.gasUrl}?action=overview`, { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
-            if (data && data.overview && Array.isArray(data.overview.records) && data.overview.records.length > 0) {
+            if (!gotPrimary && data && data.overview && Array.isArray(data.overview.records) && data.overview.records.length > 0) {
               state.records = data.overview.records;
               renderOverview();
             }
@@ -3232,7 +3234,7 @@
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register("./sw.js?v=cake11").then((reg) => {
+        navigator.serviceWorker.register("./sw.js?v=cake12").then((reg) => {
           reg.update();
         }).catch(() => {});
       }

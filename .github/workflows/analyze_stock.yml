@@ -71,6 +71,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install CJK fonts for PDF and chart rendering
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          fc-cache -f
+
       - name: Download stock_ai_kit from Google Drive
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
