@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T13:44:29+00:00",
+  "updated_at": "2026-12-18T01:40:26+00:00",
   "markets": {
     "TW": {
       "trade_date": "2026-12-17",
@@ -142,8 +142,8 @@
     "US": {
       "trade_date": "2026-12-16",
       "universe_total": 168,
-      "eligible_count": 167,
-      "updated_at": "2026-12-17T02:42:27+00:00",
+      "eligible_count": 168,
+      "updated_at": "2026-12-18T01:40:26+00:00",
       "top10": [
         {
           "rank": 1,
@@ -153,7 +153,7 @@
           "close": 168.26,
           "chg_1d_pct": -0.15,
           "percentile": 100.0,
-          "alpha_score": 1.7748,
+          "alpha_score": 1.7676,
           "roc20_pct": 18.58,
           "roc60_pct": 13.89,
           "is_etf": false
@@ -166,7 +166,7 @@
           "close": 455.27,
           "chg_1d_pct": 3.56,
           "percentile": 99.4,
-          "alpha_score": 1.6261,
+          "alpha_score": 1.6254,
           "roc20_pct": 47.2,
           "roc60_pct": 21.54,
           "is_etf": false
@@ -179,7 +179,7 @@
           "close": 120.15,
           "chg_1d_pct": 1.44,
           "percentile": 98.8,
-          "alpha_score": 1.5615,
+          "alpha_score": 1.5563,
           "roc20_pct": 26.33,
           "roc60_pct": 13.32,
           "is_etf": false
@@ -192,7 +192,7 @@
           "close": 448.21,
           "chg_1d_pct": 3.62,
           "percentile": 98.2,
-          "alpha_score": 1.3893,
+          "alpha_score": 1.3811,
           "roc20_pct": 12.35,
           "roc60_pct": 36.35,
           "is_etf": false
@@ -205,7 +205,7 @@
           "close": 174.13,
           "chg_1d_pct": 1.47,
           "percentile": 97.6,
-          "alpha_score": 1.3695,
+          "alpha_score": 1.3649,
           "roc20_pct": 39.86,
           "roc60_pct": -0.07,
           "is_etf": false
@@ -218,7 +218,7 @@
           "close": 267.77,
           "chg_1d_pct": 0.8,
           "percentile": 97.0,
-          "alpha_score": 1.1844,
+          "alpha_score": 1.1783,
           "roc20_pct": 15.87,
           "roc60_pct": 16.53,
           "is_etf": false
@@ -231,7 +231,7 @@
           "close": 195.61,
           "chg_1d_pct": 2.13,
           "percentile": 96.4,
-          "alpha_score": 1.1129,
+          "alpha_score": 1.1077,
           "roc20_pct": 6.79,
           "roc60_pct": 12.82,
           "is_etf": false
@@ -244,7 +244,7 @@
           "close": 347.8,
           "chg_1d_pct": 11.06,
           "percentile": 95.8,
-          "alpha_score": 1.0858,
+          "alpha_score": 1.0811,
           "roc20_pct": 22.82,
           "roc60_pct": -25.1,
           "is_etf": false
@@ -257,7 +257,7 @@
           "close": 1022.52,
           "chg_1d_pct": 1.19,
           "percentile": 95.2,
-          "alpha_score": 1.0503,
+          "alpha_score": 1.0418,
           "roc20_pct": 6.87,
           "roc60_pct": 27.32,
           "is_etf": false
@@ -270,7 +270,7 @@
           "close": 391.28,
           "chg_1d_pct": -0.17,
           "percentile": 94.6,
-          "alpha_score": 1.0102,
+          "alpha_score": 1.0078,
           "roc20_pct": 31.04,
           "roc60_pct": -14.81,
           "is_etf": false
