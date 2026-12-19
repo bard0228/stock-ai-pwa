@@ -1,10 +1,11 @@
-const CACHE_NAME = 'stock-ai-cake-v13';
+const CACHE_NAME = 'stock-ai-cake-v14';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './css/liquid-glass-kit.css',
   './js/optical-glass.js',
   './js/android-overscroll.js',
+  './js/thinking-tiers.js',
   './overview.json',
   './leaderboard.json',
   './manifest.json',

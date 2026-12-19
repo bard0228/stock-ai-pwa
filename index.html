@@ -1451,6 +1451,82 @@
     .conn-status.ok { color: var(--accent-sage); }
     .conn-status.err { color: var(--accent-rose); }
     .conn-status.wait { color: var(--ink-3); }
+    .thinking-box {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thinking-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .thinking-row .analyze-label {
+      font-size: 12px;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .thinking-row .analyze-input {
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+    .thinking-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .thinking-pill {
+      padding: 4px 10px;
+      min-height: 28px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.56);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .thinking-pill.is-active {
+      color: var(--ink-1);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(114, 142, 168, 0.55);
+      box-shadow: 0 2px 6px rgba(60, 74, 92, 0.08);
+    }
+    .thinking-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .thinking-hint {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #8c6239;
+    }
+    .thinking-hint.warn {
+      color: #8c6239;
+    }
+    .thinking-hint.clamped {
+      color: #4f6b85;
+    }
+    .btn-restore-tier {
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-1);
+      border: 1px solid rgba(114, 142, 168, 0.4);
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
     .btn-save-prefs {
       width: 100%;
       min-height: 48px;
@@ -1759,6 +1835,23 @@
             <button id="btnTestAnalysisConn" type="button" class="lg-btn btn-probe" data-lg-press>測試連線</button>
           </div>
           <span id="analysisConnStatus" class="conn-status wait">尚未測試連線</span>
+          <div id="analysisThinkingBox" class="thinking-box">
+            <div class="thinking-row">
+              <label class="analyze-label" for="analysisThinkingInput">思考程度</label>
+              <input id="analysisThinkingInput" type="text" class="analyze-input" list="thinkingTiersList" placeholder="minimal / low / medium / high / xhigh" value="medium" autocomplete="off" />
+            </div>
+            <div id="analysisThinkingPills" class="thinking-pills" role="group" aria-label="分析模型思考程度">
+              <button type="button" class="thinking-pill" data-tier="minimal">minimal</button>
+              <button type="button" class="thinking-pill" data-tier="low">low</button>
+              <button type="button" class="thinking-pill is-active" data-tier="medium">medium</button>
+              <button type="button" class="thinking-pill" data-tier="high">high</button>
+              <button type="button" class="thinking-pill" data-tier="xhigh">xhigh</button>
+            </div>
+            <div id="analysisThinkingHintRow" class="thinking-hint-row hidden">
+              <span id="analysisThinkingHint" class="thinking-hint" role="status"></span>
+              <button id="btnRestoreAnalysisTier" type="button" class="btn-restore-tier hidden">恢復期望檔位</button>
+            </div>
+          </div>
         </div>
 
         <div class="analyze-form-group">
@@ -1777,7 +1870,31 @@
             <button id="btnTestTranslateConn" type="button" class="lg-btn btn-probe hidden" data-lg-press>測試連線</button>
           </div>
           <span id="translateConnStatus" class="conn-status ok">OpenRouter :free 已就緒</span>
+          <div id="translateThinkingBox" class="thinking-box hidden">
+            <div class="thinking-row">
+              <label class="analyze-label" for="translateThinkingInput">思考程度</label>
+              <input id="translateThinkingInput" type="text" class="analyze-input" list="thinkingTiersList" placeholder="minimal / low / medium / high / xhigh" value="medium" autocomplete="off" />
+            </div>
+            <div id="translateThinkingPills" class="thinking-pills" role="group" aria-label="翻譯模型思考程度">
+              <button type="button" class="thinking-pill" data-tier="minimal">minimal</button>
+              <button type="button" class="thinking-pill" data-tier="low">low</button>
+              <button type="button" class="thinking-pill is-active" data-tier="medium">medium</button>
+              <button type="button" class="thinking-pill" data-tier="high">high</button>
+              <button type="button" class="thinking-pill" data-tier="xhigh">xhigh</button>
+            </div>
+            <div id="translateThinkingHintRow" class="thinking-hint-row hidden">
+              <span id="translateThinkingHint" class="thinking-hint" role="status"></span>
+              <button id="btnRestoreTranslateTier" type="button" class="btn-restore-tier hidden">恢復期望檔位</button>
+            </div>
+          </div>
         </div>
+        <datalist id="thinkingTiersList">
+          <option value="minimal"></option>
+          <option value="low"></option>
+          <option value="medium"></option>
+          <option value="high"></option>
+          <option value="xhigh"></option>
+        </datalist>
 
         <div class="analyze-form-group">
           <label class="analyze-label" for="geminiKeyProbeInput">Gemini API Key</label>
@@ -1819,6 +1936,8 @@
   <script type="module">
     import { attachAndroidEdgeStretch } from './js/android-overscroll.js?v=lg2';
     import { attachOpticalGlass, attachDropletPress, attachLiquidSegmented } from './js/optical-glass.js?v=lg2';
+    import { THINKING_TIERS, normalizeThinkingTier, clampThinkingTier } from './js/thinking-tiers.js?v=1';
+    window.__thinkingTiersLib = { THINKING_TIERS, normalizeThinkingTier, clampThinkingTier };
 
     attachAndroidEdgeStretch(
       document.scrollingElement || document.documentElement,
@@ -3285,6 +3404,25 @@
       const bgBannerText = document.getElementById("bgTaskBannerText");
       const btnClearBg = document.getElementById("btnClearBgTasks");
 
+      const thinkingUI = {
+        analysis: {
+          box: document.getElementById("analysisThinkingBox"),
+          input: document.getElementById("analysisThinkingInput"),
+          pills: document.getElementById("analysisThinkingPills"),
+          hintRow: document.getElementById("analysisThinkingHintRow"),
+          hint: document.getElementById("analysisThinkingHint"),
+          restoreBtn: document.getElementById("btnRestoreAnalysisTier"),
+        },
+        translate: {
+          box: document.getElementById("translateThinkingBox"),
+          input: document.getElementById("translateThinkingInput"),
+          pills: document.getElementById("translateThinkingPills"),
+          hintRow: document.getElementById("translateThinkingHintRow"),
+          hint: document.getElementById("translateThinkingHint"),
+          restoreBtn: document.getElementById("btnRestoreTranslateTier"),
+        },
+      };
+
       if (!modal || !submitBtn) return;
 
       const btnSavePrefs = document.getElementById("btnSaveAnalyzePrefs");
@@ -3297,9 +3435,98 @@
       let translateReady = true;
       let verifiedAnalysisModel = "";
       let verifiedTranslateModel = "";
+      const desiredTiers = {
+        analysis: "medium",
+        translate: "medium",
+      };
+      const lastClampResult = {
+        analysis: { desiredTier: "medium", effectiveTier: "medium", clamped: false, known: true, notice: "" },
+        translate: { desiredTier: "medium", effectiveTier: "medium", clamped: false, known: true, notice: "" },
+      };
 
       if (keyInput) keyInput.value = localStorage.getItem(LS_GKEY) || "";
       if (gasInput) gasInput.value = state.gasUrl || "";
+
+      function profileToDefaultTier(profileVal) {
+        if (profileVal === "fast") return "low";
+        if (profileVal === "deep") return "high";
+        return "medium";
+      }
+
+      function getThinkingLib() {
+        return window.__thinkingTiersLib || {
+          THINKING_TIERS: ["minimal", "low", "medium", "high", "xhigh"],
+          normalizeThinkingTier: (t) => String(t || "").trim().toLowerCase(),
+          clampThinkingTier: (model, tier) => ({
+            model: String(model || "").trim().toLowerCase(),
+            matchedPrefix: null,
+            known: false,
+            desiredTier: String(tier || "").trim().toLowerCase() || "medium",
+            effectiveTier: String(tier || "").trim().toLowerCase() || "medium",
+            clamped: false,
+            notice: "未收錄此模型檔位表，將以伺服器驗證為準",
+          }),
+        };
+      }
+
+      function applyThinkingClamp(which, opts = {}) {
+        const { normalizeThinkingTier, clampThinkingTier } = getThinkingLib();
+        const ui = thinkingUI[which];
+        const sel = which === "analysis" ? apSelect : tpSelect;
+        const modelInp = which === "analysis" ? apModelInput : tpModelInput;
+        if (!ui || !sel || !modelInp) {
+          return { desiredTier: desiredTiers[which], effectiveTier: desiredTiers[which], clamped: false, known: true, notice: "" };
+        }
+        const isGemini = sel.value === "gemini";
+        if (ui.box) ui.box.classList.toggle("hidden", !isGemini);
+
+        if (opts.setDesired !== undefined) {
+          const next = normalizeThinkingTier(opts.setDesired);
+          desiredTiers[which] = next || "medium";
+        }
+
+        const desired = desiredTiers[which];
+        const res = isGemini
+          ? clampThinkingTier(modelInp.value, desired)
+          : { model: modelInp.value, matchedPrefix: null, known: true, desiredTier: desired, effectiveTier: desired, clamped: false, notice: "" };
+        lastClampResult[which] = res;
+
+        if (ui.input && !opts.preserveInput) {
+          ui.input.value = res.effectiveTier;
+        }
+        if (ui.pills) {
+          ui.pills.querySelectorAll(".thinking-pill").forEach((btn) => {
+            btn.classList.toggle("is-active", btn.getAttribute("data-tier") === res.effectiveTier);
+          });
+        }
+        if (ui.hintRow && ui.hint && ui.restoreBtn) {
+          if (isGemini && res.notice) {
+            ui.hintRow.classList.remove("hidden");
+            ui.hint.textContent = res.notice;
+            ui.hint.className = res.clamped ? "thinking-hint clamped" : "thinking-hint warn";
+            if (res.clamped) {
+              ui.restoreBtn.textContent = `還原 ${res.desiredTier}`;
+              ui.restoreBtn.classList.remove("hidden");
+            } else {
+              ui.restoreBtn.classList.add("hidden");
+            }
+          } else {
+            ui.hintRow.classList.add("hidden");
+            ui.hint.textContent = "";
+            ui.restoreBtn.classList.add("hidden");
+          }
+        }
+        return res;
+      }
+
+      window.__thinkingTiers = {
+        getState: () => ({
+          tiers: getThinkingLib().THINKING_TIERS,
+          desired: { ...desiredTiers },
+          lastClamp: { analysis: { ...lastClampResult.analysis }, translate: { ...lastClampResult.translate } },
+        }),
+        clamp: (model, tier) => getThinkingLib().clampThinkingTier(model, tier),
+      };
 
       function loadSavedPrefs() {
         try {
@@ -3310,6 +3537,9 @@
           if (tpSelect && p.translate_provider) tpSelect.value = p.translate_provider;
           if (tpModelInput && p.translate_model) tpModelInput.value = p.translate_model;
           if (profileSelect && p.profile) profileSelect.value = p.profile;
+          const { normalizeThinkingTier } = getThinkingLib();
+          desiredTiers.analysis = normalizeThinkingTier(p.analysis_thinking_level) || profileToDefaultTier(p.profile);
+          desiredTiers.translate = normalizeThinkingTier(p.translate_thinking_level) || "medium";
           if (gasInput && p.gas_url) {
             gasInput.value = p.gas_url;
             state.gasUrl = p.gas_url;
@@ -3323,8 +3553,10 @@
         const prefs = {
           analysis_provider: apSelect ? apSelect.value : "gemini",
           analysis_model: apModelInput ? apModelInput.value.trim() : "",
+          analysis_thinking_level: desiredTiers.analysis,
           translate_provider: tpSelect ? tpSelect.value : "openrouter",
           translate_model: tpModelInput ? tpModelInput.value.trim() : "",
+          translate_thinking_level: desiredTiers.translate,
           profile: profileSelect ? profileSelect.value : "balanced",
           gas_url: gasInput ? gasInput.value.trim() : "",
           analysis_verified_model: analysisReady && apSelect && apSelect.value === "gemini" ? (apModelInput ? apModelInput.value.trim() : "") : verifiedAnalysisModel,
@@ -3506,6 +3738,7 @@
             if (isAnalysis) analysisReady = false; else translateReady = false;
           }
         }
+        applyThinkingClamp(which);
         updateSubmitGate();
       }
 
@@ -3526,18 +3759,24 @@
           st.className = "conn-status err";
           return;
         }
+        // Final clamp guard before issuing Gemini API request (keeps desiredTier intact).
+        const clamped = applyThinkingClamp(which);
         try { localStorage.setItem(LS_GKEY, apiKey); } catch (_) {}
         st.textContent = "正在測試連線...";
         st.className = "conn-status wait";
         if (btn) btn.disabled = true;
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const genConfig = { maxOutputTokens: 1, temperature: 0 };
+          if (clamped.effectiveTier) {
+            genConfig.thinkingConfig = { thinkingLevel: clamped.effectiveTier };
+          }
           const res = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [{ text: "ping" }] }],
-              generationConfig: { maxOutputTokens: 1, temperature: 0 }
+              generationConfig: genConfig
             })
           });
           if (res.ok) {
@@ -3620,8 +3859,55 @@
       if (stockInput) stockInput.addEventListener("input", updateSubmitGate);
       if (apSelect) apSelect.addEventListener("change", () => syncProviderUI("analysis"));
       if (tpSelect) tpSelect.addEventListener("change", () => syncProviderUI("translate"));
-      if (apModelInput) apModelInput.addEventListener("input", () => { if (apSelect.value === "gemini") { analysisReady = false; apStatus.textContent = "模型已變更，請重新測試連線"; apStatus.className = "conn-status wait"; updateSubmitGate(); } });
-      if (tpModelInput) tpModelInput.addEventListener("input", () => { if (tpSelect.value === "gemini") { translateReady = false; tpStatus.textContent = "模型已變更，請重新測試連線"; tpStatus.className = "conn-status wait"; updateSubmitGate(); } });
+      if (apModelInput) {
+        apModelInput.addEventListener("input", () => { if (apSelect.value === "gemini") { analysisReady = false; apStatus.textContent = "模型已變更，請重新測試連線"; apStatus.className = "conn-status wait"; updateSubmitGate(); } });
+        apModelInput.addEventListener("blur", () => applyThinkingClamp("analysis"));
+        apModelInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyThinkingClamp("analysis"); } });
+      }
+      if (tpModelInput) {
+        tpModelInput.addEventListener("input", () => { if (tpSelect.value === "gemini") { translateReady = false; tpStatus.textContent = "模型已變更，請重新測試連線"; tpStatus.className = "conn-status wait"; updateSubmitGate(); } });
+        tpModelInput.addEventListener("blur", () => applyThinkingClamp("translate"));
+        tpModelInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyThinkingClamp("translate"); } });
+      }
+      for (const which of ["analysis", "translate"]) {
+        const ui = thinkingUI[which];
+        if (!ui) continue;
+        if (ui.input) {
+          ui.input.addEventListener("input", () => {
+            const { THINKING_TIERS, normalizeThinkingTier } = getThinkingLib();
+            const raw = normalizeThinkingTier(ui.input.value);
+            if (raw) desiredTiers[which] = raw;
+            if (THINKING_TIERS.includes(raw)) {
+              applyThinkingClamp(which, { setDesired: raw, preserveInput: true });
+            }
+          });
+          ui.input.addEventListener("blur", () => applyThinkingClamp(which, { setDesired: ui.input.value }));
+          ui.input.addEventListener("change", () => applyThinkingClamp(which, { setDesired: ui.input.value }));
+          ui.input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              applyThinkingClamp(which, { setDesired: ui.input.value });
+            }
+          });
+        }
+        if (ui.pills) {
+          ui.pills.querySelectorAll(".thinking-pill").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              applyThinkingClamp(which, { setDesired: btn.getAttribute("data-tier") || "medium" });
+            });
+          });
+        }
+        if (ui.restoreBtn) {
+          ui.restoreBtn.addEventListener("click", () => {
+            const desired = desiredTiers[which];
+            if (ui.input) ui.input.value = desired;
+            if (ui.hint) {
+              ui.hint.textContent = `期望檔位已維持為 ${desired}（切換至支援模型時自動套用）`;
+              ui.hint.className = "thinking-hint warn";
+            }
+          });
+        }
+      }
       if (keyInput) keyInput.addEventListener("input", () => {
         if (apSelect.value === "gemini") analysisReady = false;
         if (tpSelect.value === "gemini") translateReady = false;
@@ -3645,6 +3931,9 @@
       submitBtn.addEventListener("click", async () => {
         const rawStocks = (stockInput.value || "").split(/[,，\s]+/).map((s) => s.trim().toUpperCase()).filter(Boolean);
         if (!rawStocks.length) return;
+        // Final clamp guard before submitting request (never overwrites desiredTier).
+        const aClamp = applyThinkingClamp("analysis");
+        const tClamp = applyThinkingClamp("translate");
         saveCurrentPrefs();
         const gasUrl = (gasInput && gasInput.value.trim()) || state.gasUrl;
         submitBtn.disabled = true;
@@ -3656,8 +3945,10 @@
             stock: st,
             analysis_provider: apSelect.value,
             analysis_model: apModelInput.value.trim(),
+            analysis_thinking_level: aClamp.effectiveTier,
             translate_provider: tpSelect.value,
             translate_model: tpModelInput.value.trim(),
+            translate_thinking_level: tClamp.effectiveTier,
             profile: profileSelect ? profileSelect.value : "balanced",
             max_ntd: 30
           };

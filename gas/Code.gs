@@ -89,8 +89,10 @@ function doPost(e) {
     return _enqueueTask(stock, forceRebuild, {
       analysis_provider: body.analysis_provider || 'gemini',
       analysis_model: body.analysis_model || '',
+      analysis_thinking_level: body.analysis_thinking_level || '',
       translate_provider: body.translate_provider || 'openrouter',
       translate_model: body.translate_model || '',
+      translate_thinking_level: body.translate_thinking_level || '',
       profile: body.profile || 'balanced',
       max_ntd: Number(body.max_ntd || 30),
     });
@@ -111,8 +113,10 @@ function _triggerGitHubAnalysis(task) {
       stocks: String(task.stock || task.code || ''),
       analysis_provider: String(task.analysis_provider || 'gemini'),
       analysis_model: String(task.analysis_model || 'gemini-3.8-flash'),
+      analysis_thinking_level: String(task.analysis_thinking_level || ''),
       translate_provider: String(task.translate_provider || 'openrouter'),
       translate_model: String(task.translate_model || 'openrouter:free'),
+      translate_thinking_level: String(task.translate_thinking_level || ''),
       profile: String(task.profile || 'balanced'),
       max_ntd: String(task.max_ntd || 30),
     }
@@ -157,8 +161,10 @@ function _enqueueTask(stockRaw, forceRebuild, opts) {
       force_rebuild: Boolean(forceRebuild),
       analysis_provider: ap,
       analysis_model: ap === 'openrouter' ? 'openrouter:free' : String(cfg.analysis_model || 'gemini-3.8-flash'),
+      analysis_thinking_level: String(cfg.analysis_thinking_level || '').trim().toLowerCase(),
       translate_provider: tp,
       translate_model: tp === 'openrouter' ? 'openrouter:free' : String(cfg.translate_model || 'gemini-3.8-flash'),
+      translate_thinking_level: String(cfg.translate_thinking_level || '').trim().toLowerCase(),
       profile: String(cfg.profile || 'balanced'),
       max_ntd: Number(cfg.max_ntd || 30),
       source: 'gas_pwa',

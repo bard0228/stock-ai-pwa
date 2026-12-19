@@ -22,6 +22,11 @@ on:
         required: false
         default: 'gemini-3.8-flash'
         type: string
+      analysis_thinking_level:
+        description: '分析模型思考程度 (minimal/low/medium/high/xhigh)'
+        required: false
+        default: ''
+        type: string
       translate_provider:
         description: '翻譯與摘要供應商'
         required: true
@@ -34,6 +39,11 @@ on:
         description: '翻譯模型名稱（OpenRouter 固定為 openrouter:free）'
         required: false
         default: 'openrouter:free'
+        type: string
+      translate_thinking_level:
+        description: '翻譯模型思考程度 (minimal/low/medium/high/xhigh)'
+        required: false
+        default: ''
         type: string
       profile:
         description: '思考檔位'
@@ -139,8 +149,10 @@ jobs:
           INPUT_STOCKS: ${{ github.event.inputs.stocks }}
           INPUT_AP: ${{ github.event.inputs.analysis_provider }}
           INPUT_AM: ${{ github.event.inputs.analysis_model }}
+          INPUT_ATL: ${{ github.event.inputs.analysis_thinking_level }}
           INPUT_TP: ${{ github.event.inputs.translate_provider }}
           INPUT_TM: ${{ github.event.inputs.translate_model }}
+          INPUT_TTL: ${{ github.event.inputs.translate_thinking_level }}
           INPUT_PROFILE: ${{ github.event.inputs.profile }}
           INPUT_MAX_NTD: ${{ github.event.inputs.max_ntd }}
           PWA_REPORTS_DIR: ${{ github.workspace }}/reports
@@ -211,6 +223,10 @@ jobs:
                   "--max-ntd", os.environ.get("INPUT_MAX_NTD") or "30",
                   "--requests-json", json.dumps(req, ensure_ascii=False),
               ]
+              if (os.environ.get("INPUT_ATL") or "").strip():
+                  cmd.extend(["--analysis-thinking-level", os.environ["INPUT_ATL"].strip()])
+              if (os.environ.get("INPUT_TTL") or "").strip():
+                  cmd.extend(["--translate-thinking-level", os.environ["INPUT_TTL"].strip()])
               rc, err_msg = run_capture(cmd)
               if svc:
                   try:
@@ -251,6 +267,10 @@ jobs:
                   "--profile", str(t.get("profile") or "balanced"),
                   "--max-ntd", str(t.get("max_ntd") or 30),
               ]
+              if str(t.get("analysis_thinking_level") or "").strip():
+                  cmd.extend(["--analysis-thinking-level", str(t["analysis_thinking_level"]).strip()])
+              if str(t.get("translate_thinking_level") or "").strip():
+                  cmd.extend(["--translate-thinking-level", str(t["translate_thinking_level"]).strip()])
               rc, err_msg = run_capture(cmd)
               t["status"] = "complete" if rc == 0 else "failed"
               if rc != 0:
