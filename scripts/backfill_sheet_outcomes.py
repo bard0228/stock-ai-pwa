@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import re
 import subprocess
@@ -111,7 +112,13 @@ def _fetch_close_on_or_after(ticker: str, target_date: dt.date) -> tuple[float |
             for idx, row in df.iterrows():
                 d = idx.date() if hasattr(idx, "date") else dt.date.fromisoformat(str(idx)[:10])
                 if d >= target_date:
-                    return round(float(row["Close"]), 2), d.isoformat()
+                    try:
+                        close_val = float(row["Close"])
+                    except (TypeError, ValueError):
+                        return None, None
+                    if not math.isfinite(close_val) or close_val <= 0:
+                        return None, None
+                    return round(close_val, 2), d.isoformat()
         except Exception:
             continue
     return None, None
@@ -232,7 +239,7 @@ def run_backfill(apply: bool = False) -> list[dict]:
                 continue
 
             close_val, actual_d = _fetch_close_on_or_after(ticker, target_date)
-            if close_val is None:
+            if close_val is None or not math.isfinite(close_val) or close_val <= 0:
                 continue
 
             verdict = judge_row(t_text, k_text, q_text, base_price, close_val)
