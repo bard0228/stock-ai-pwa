@@ -41,7 +41,9 @@ def main():
             page.select_option("#analysisProviderSelect", "openrouter")
             page.select_option("#translateProviderSelect", "gemini")
             page.fill("#translateModelInput", "gemini-2.5-flash")
-            page.select_option("#profileSelect", "deep")
+            page.fill("#translateThinkingInput", "high")
+            page.press("#translateThinkingInput", "Enter")
+            assert page.locator("#profileSelect").count() == 0, "#profileSelect UI should be removed"
             assert page.locator("#btnSaveAnalyzePrefs").count() == 1, "Missing #btnSaveAnalyzePrefs button"
             page.click("#btnSaveAnalyzePrefs")
 
@@ -50,7 +52,7 @@ def main():
             assert page.input_value("#analysisProviderSelect") == "openrouter", "analysisProvider not restored"
             assert page.input_value("#translateProviderSelect") == "gemini", "translateProvider not restored"
             assert page.input_value("#translateModelInput") == "gemini-2.5-flash", "translateModel not restored"
-            assert page.input_value("#profileSelect") == "deep", "profile not restored"
+            assert page.input_value("#translateThinkingInput") == "high", "translateThinkingLevel not restored"
 
             # 3. Detailed progress banner (elapsed timer & delivery warning when no GAS URL)
             page.select_option("#translateProviderSelect", "openrouter")

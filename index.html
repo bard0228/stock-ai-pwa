@@ -1902,21 +1902,6 @@
         </div>
 
         <div class="analyze-form-group">
-          <label class="analyze-label" for="profileSelect">思考檔位</label>
-          <select id="profileSelect" class="sr-only-select" aria-hidden="true" tabindex="-1">
-            <option value="fast">fast</option>
-            <option value="balanced" selected>balanced</option>
-            <option value="deep">deep</option>
-          </select>
-          <div id="segProfile" class="lg-seg-wrap" style="--seg-count:3" role="tablist" aria-label="思考檔位">
-            <div class="lg-seg-lens lg-optical" data-og="lens" style="width:calc((100% - 8px) / 3)"></div>
-            <button type="button" class="lg-seg-btn" data-val="fast">fast</button>
-            <button type="button" class="lg-seg-btn is-active" data-val="balanced">balanced</button>
-            <button type="button" class="lg-seg-btn" data-val="deep">deep</button>
-          </div>
-        </div>
-
-        <div class="analyze-form-group">
           <label class="analyze-label" for="gasUrlInput">GAS 雲端橋接網址</label>
           <input id="gasUrlInput" type="url" class="analyze-input" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
@@ -1952,8 +1937,7 @@
 
     const segBindings = [
       { wrapId: 'segAnalysisProvider', selectId: 'analysisProviderSelect' },
-      { wrapId: 'segTranslateProvider', selectId: 'translateProviderSelect' },
-      { wrapId: 'segProfile', selectId: 'profileSelect' }
+      { wrapId: 'segTranslateProvider', selectId: 'translateProviderSelect' }
     ];
     const segSyncers = [];
     for (const b of segBindings) {
@@ -3397,7 +3381,6 @@
       const tpTestBtn = document.getElementById("btnTestTranslateConn");
       const tpStatus = document.getElementById("translateConnStatus");
       const keyInput = document.getElementById("geminiKeyProbeInput");
-      const profileSelect = document.getElementById("profileSelect");
       const gasInput = document.getElementById("gasUrlInput");
       const submitBtn = document.getElementById("btnSubmitAnalyze");
       const bgBanner = document.getElementById("bgTaskBanner");
@@ -3528,6 +3511,13 @@
         clamp: (model, tier) => getThinkingLib().clampThinkingTier(model, tier),
       };
 
+      function tierToProfile(tier) {
+        const t = getThinkingLib().normalizeThinkingTier(tier);
+        if (t === "minimal" || t === "low") return "fast";
+        if (t === "high" || t === "xhigh") return "deep";
+        return "balanced";
+      }
+
       function loadSavedPrefs() {
         try {
           const p = JSON.parse(localStorage.getItem(LS_PREFS_KEY) || "null");
@@ -3536,7 +3526,6 @@
           if (apModelInput && p.analysis_model) apModelInput.value = p.analysis_model;
           if (tpSelect && p.translate_provider) tpSelect.value = p.translate_provider;
           if (tpModelInput && p.translate_model) tpModelInput.value = p.translate_model;
-          if (profileSelect && p.profile) profileSelect.value = p.profile;
           const { normalizeThinkingTier } = getThinkingLib();
           desiredTiers.analysis = normalizeThinkingTier(p.analysis_thinking_level) || profileToDefaultTier(p.profile);
           desiredTiers.translate = normalizeThinkingTier(p.translate_thinking_level) || "medium";
@@ -3557,7 +3546,7 @@
           translate_provider: tpSelect ? tpSelect.value : "openrouter",
           translate_model: tpModelInput ? tpModelInput.value.trim() : "",
           translate_thinking_level: desiredTiers.translate,
-          profile: profileSelect ? profileSelect.value : "balanced",
+          profile: tierToProfile(lastClampResult.analysis.effectiveTier || desiredTiers.analysis),
           gas_url: gasInput ? gasInput.value.trim() : "",
           analysis_verified_model: analysisReady && apSelect && apSelect.value === "gemini" ? (apModelInput ? apModelInput.value.trim() : "") : verifiedAnalysisModel,
           translate_verified_model: translateReady && tpSelect && tpSelect.value === "gemini" ? (tpModelInput ? tpModelInput.value.trim() : "") : verifiedTranslateModel
@@ -3949,7 +3938,7 @@
             translate_provider: tpSelect.value,
             translate_model: tpModelInput.value.trim(),
             translate_thinking_level: tClamp.effectiveTier,
-            profile: profileSelect ? profileSelect.value : "balanced",
+            profile: tierToProfile(aClamp.effectiveTier),
             max_ntd: 30
           };
           let jobId = Math.random().toString(16).slice(2, 10);
