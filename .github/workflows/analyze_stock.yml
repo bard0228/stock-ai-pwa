@@ -233,6 +233,56 @@ jobs:
                           err_msg = lines[-1][:160]
               return p.returncode, err_msg
 
+          def drain_queued(svc, max_batch=5):
+              if not svc:
+                  return 0, 0
+              qdata = read_queue(svc)
+              rec = recover_orphans(qdata)
+              if rec:
+                  print(f"Recovered {rec} orphan analyzing task(s) back to queued.")
+              pending = [t for t in qdata.get("queue", []) if t.get("status") == "queued"]
+              if not pending:
+                  print("No queued tasks in queue.json.")
+                  if rec:
+                      write_queue(svc, qdata)
+                  return 0, 0
+              batch = pending[:max_batch]
+              for t in batch:
+                  t["status"] = "analyzing"
+              write_queue(svc, qdata)
+
+              ok_cnt, fail_cnt = 0, 0
+              for t in batch:
+                  cmd = [
+                      PY_BIN, RUN_SCRIPT, str(t.get("stock") or t.get("code")),
+                      "--analysis-provider", str(t.get("analysis_provider") or "gemini"),
+                      "--analysis-model", str(t.get("analysis_model") or "gemini-3.8-flash"),
+                      "--translate-provider", str(t.get("translate_provider") or "openrouter"),
+                      "--translate-model", str(t.get("translate_model") or "openrouter:free"),
+                      "--profile", str(t.get("profile") or "balanced"),
+                      "--max-ntd", str(t.get("max_ntd") or 30),
+                  ]
+                  if str(t.get("analysis_thinking_level") or "").strip():
+                      cmd.extend(["--analysis-thinking-level", str(t["analysis_thinking_level"]).strip()])
+                  if str(t.get("translate_thinking_level") or "").strip():
+                      cmd.extend(["--translate-thinking-level", str(t["translate_thinking_level"]).strip()])
+                  rc, err_msg = run_capture(cmd)
+                  # 每次回寫前重讀 queue.json，避免覆蓋執行期間新加入的任務
+                  latest_q = read_queue(svc)
+                  tid = str(t.get("id") or "")
+                  for lt in latest_q.get("queue", []):
+                      if tid and str(lt.get("id") or "") == tid:
+                          lt["status"] = "complete" if rc == 0 else "failed"
+                          if rc != 0:
+                              lt["error"] = err_msg
+                          break
+                  write_queue(svc, latest_q)
+                  if rc == 0:
+                      ok_cnt += 1
+                  else:
+                      fail_cnt += 1
+              return ok_cnt, fail_cnt
+
           svc = get_drive()
           stocks_in = os.environ.get("INPUT_STOCKS", "").strip()
           if stocks_in:
@@ -262,53 +312,30 @@ jobs:
                               t["status"] = "complete" if rc == 0 else "failed"
                               if rc != 0:
                                   t["error"] = err_msg
+                              break
                       rec = recover_orphans(qdata, exclude_codes=target_codes)
                       if rec:
                           print(f"Recovered {rec} orphan analyzing task(s) back to queued.")
                       write_queue(svc, qdata)
                   except Exception as ex:
                       print(f"Warn: failed updating queue.json: {ex}")
+                  # 無縫接力：立即消化 queue.json 中同一批排隊中的其餘股票（不再傻等 cron）
+                  ok_q, fail_q = drain_queued(svc, max_batch=5)
+                  if rc == 0 or ok_q > 0:
+                      sys.exit(0 if fail_q == 0 and rc == 0 else 2)
               sys.exit(rc)
 
           if not svc:
               print("No INPUT_STOCKS and no GOOGLE_SERVICE_ACCOUNT_JSON; skip.")
               sys.exit(0)
 
-          qdata = read_queue(svc)
-          rec = recover_orphans(qdata)
-          if rec:
-              print(f"Recovered {rec} orphan analyzing task(s) back to queued.")
-          pending = [t for t in qdata.get("queue", []) if t.get("status") == "queued"]
-          if not pending:
-              print("No queued tasks in queue.json.")
-              sys.exit(0)
-
-          for t in pending[:5]:
-              t["status"] = "analyzing"
-          write_queue(svc, qdata)
-
-          for t in pending[:5]:
-              cmd = [
-                  PY_BIN, RUN_SCRIPT, str(t.get("stock") or t.get("code")),
-                  "--analysis-provider", str(t.get("analysis_provider") or "gemini"),
-                  "--analysis-model", str(t.get("analysis_model") or "gemini-3.8-flash"),
-                  "--translate-provider", str(t.get("translate_provider") or "openrouter"),
-                  "--translate-model", str(t.get("translate_model") or "openrouter:free"),
-                  "--profile", str(t.get("profile") or "balanced"),
-                  "--max-ntd", str(t.get("max_ntd") or 30),
-              ]
-              if str(t.get("analysis_thinking_level") or "").strip():
-                  cmd.extend(["--analysis-thinking-level", str(t["analysis_thinking_level"]).strip()])
-              if str(t.get("translate_thinking_level") or "").strip():
-                  cmd.extend(["--translate-thinking-level", str(t["translate_thinking_level"]).strip()])
-              rc, err_msg = run_capture(cmd)
-              t["status"] = "complete" if rc == 0 else "failed"
-              if rc != 0:
-                  t["error"] = err_msg
-              write_queue(svc, qdata)
+          ok_q, fail_q = drain_queued(svc, max_batch=5)
+          if fail_q > 0 and ok_q == 0:
+              sys.exit(2)
           PY
 
       - name: Publish reports and overview.json to GitHub Pages
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

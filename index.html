@@ -3617,14 +3617,26 @@
         let doneCount = 0;
         const updated = jobs.map((j) => {
           const code = String(j.code || "").toUpperCase();
-          const remote = byId.get(String(j.id || "")) || byCode.get(code);
+          const hasRemoteId = j.delivered === "dispatched" || j.delivered === "gas";
+          let remote = byId.get(String(j.id || "")) || null;
+          if (!remote && !hasRemoteId) {
+            const cand = byCode.get(code);
+            if (cand && (!j.created_at || !cand.created_at || new Date(cand.created_at).getTime() >= new Date(j.created_at).getTime() - 60000)) {
+              remote = cand;
+            }
+          }
           let nextStatus = j.status;
           let nextErr = j.error || "";
           if (remote && remote.status) {
-            if (remote.status === "failed" || remote.status === "complete" || remote.status === "cancelled" || remote.status === "analyzing") {
+            if (remote.status === "failed" || remote.status === "complete" || remote.status === "cancelled" || remote.status === "analyzing" || remote.status === "queued") {
               nextStatus = remote.status === "cancelled" ? "failed" : remote.status;
-              if (remote.error) nextErr = remote.error;
-              else if (remote.status === "cancelled") nextErr = "已取消";
+              if (remote.status === "queued" || remote.status === "analyzing" || remote.status === "complete") {
+                nextErr = "";
+              } else if (remote.error) {
+                nextErr = remote.error;
+              } else if (remote.status === "cancelled") {
+                nextErr = "已取消";
+              }
             }
           }
           if (nextStatus !== "complete" && nextStatus !== "failed" && recordCodes.has(code) && j.markSyncedByOverview) {
