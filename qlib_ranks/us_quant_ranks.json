@@ -1,32 +1,55 @@
 {
-  "CSCO": {
+  "APP": {
     "percentile": 100.0,
-    "market_rank": "1/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.6078,
+    "market_rank": "1/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.8075,
     "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.54
+      },
       {
         "factor": "ROC20",
         "direction": "bullish",
-        "shap": 0.5985
+        "shap": 0.5242
       },
       {
         "factor": "MA20",
         "direction": "bullish",
-        "shap": 0.3363
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2399
+        "shap": 0.3677
       }
     ]
   },
-  "PANW": {
+  "CSCO": {
     "percentile": 99.4,
-    "market_rank": "2/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.4435,
+    "market_rank": "2/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.5986,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.5646
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3906
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2373
+      }
+    ]
+  },
+  "FTNT": {
+    "percentile": 98.8,
+    "market_rank": "3/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.4922,
     "top_factors": [
       {
         "factor": "ROC20",
@@ -34,1780 +57,1481 @@
         "shap": 0.66
       },
       {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.2982
-      },
-      {
         "factor": "MA20",
         "direction": "bullish",
-        "shap": 0.2396
+        "shap": 0.4233
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2076
       }
     ]
   },
-  "SHOP": {
-    "percentile": 98.8,
-    "market_rank": "3/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.3063,
+  "PANW": {
+    "percentile": 98.2,
+    "market_rank": "4/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.4891,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bullish",
-        "shap": 0.3995
+        "shap": 0.5429
       },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3116
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.3115
+      }
+    ]
+  },
+  "SHOP": {
+    "percentile": 97.6,
+    "market_rank": "5/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.4098,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4918
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3259
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2218
+      }
+    ]
+  },
+  "AXON": {
+    "percentile": 97.0,
+    "market_rank": "6/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.3025,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.66
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3823
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1775
+      }
+    ]
+  },
+  "PLTR": {
+    "percentile": 96.4,
+    "market_rank": "7/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.2632,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.5524
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3159
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1849
+      }
+    ]
+  },
+  "ANET": {
+    "percentile": 95.8,
+    "market_rank": "8/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.1997,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4496
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.4149
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2106
+      }
+    ]
+  },
+  "AVGO": {
+    "percentile": 95.2,
+    "market_rank": "9/168",
+    "date": "2026-12-21",
+    "alpha_score": 1.0328,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.4086
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3566
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2053
+      }
+    ]
+  },
+  "MPWR": {
+    "percentile": 94.6,
+    "market_rank": "10/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.9134,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3969
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2741
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2032
+      }
+    ]
+  },
+  "IBM": {
+    "percentile": 94.0,
+    "market_rank": "11/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.836,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.2615
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2555
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1455
+      }
+    ]
+  },
+  "META": {
+    "percentile": 93.4,
+    "market_rank": "12/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.819,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3158
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2167
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1781
+      }
+    ]
+  },
+  "AMT": {
+    "percentile": 92.8,
+    "market_rank": "13/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.8145,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1991
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1934
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1268
+      }
+    ]
+  },
+  "GM": {
+    "percentile": 92.2,
+    "market_rank": "14/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.7608,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1952
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1944
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.1782
+      }
+    ]
+  },
+  "WDC": {
+    "percentile": 91.6,
+    "market_rank": "15/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.7399,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4928
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.322
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1706
+      }
+    ]
+  },
+  "LITE": {
+    "percentile": 91.0,
+    "market_rank": "16/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.7129,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.6335
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.404
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.2374
+      }
+    ]
+  },
+  "CEG": {
+    "percentile": 90.4,
+    "market_rank": "17/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.6696,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2663
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1956
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1514
+      }
+    ]
+  },
+  "REGN": {
+    "percentile": 89.8,
+    "market_rank": "18/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.6334,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.3039
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1778
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0914
+      }
+    ]
+  },
+  "VZ": {
+    "percentile": 89.2,
+    "market_rank": "19/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.628,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1989
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1942
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.092
+      }
+    ]
+  },
+  "SNPS": {
+    "percentile": 88.6,
+    "market_rank": "20/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.5543,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1674
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.1548
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1525
+      }
+    ]
+  },
+  "RKLB": {
+    "percentile": 88.0,
+    "market_rank": "21/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.5478,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4027
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.24
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2026
+      }
+    ]
+  },
+  "MRNA": {
+    "percentile": 87.4,
+    "market_rank": "22/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.5425,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.2705
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.2551
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2354
+      }
+    ]
+  },
+  "MRVL": {
+    "percentile": 86.8,
+    "market_rank": "23/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.542,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.533
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3213
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.2971
+      }
+    ]
+  },
+  "GE": {
+    "percentile": 86.2,
+    "market_rank": "24/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.5237,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2106
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1309
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0797
+      }
+    ]
+  },
+  "DHR": {
+    "percentile": 85.6,
+    "market_rank": "25/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.5048,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1936
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.0987
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.075
+      }
+    ]
+  },
+  "DIS": {
+    "percentile": 85.0,
+    "market_rank": "26/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4921,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2409
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1394
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0554
+      }
+    ]
+  },
+  "GD": {
+    "percentile": 84.4,
+    "market_rank": "27/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4795,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1333
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1261
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1212
+      }
+    ]
+  },
+  "SPCX": {
+    "percentile": 83.8,
+    "market_rank": "28/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4658,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.163
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1594
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1587
+      }
+    ]
+  },
+  "AMZN": {
+    "percentile": 83.2,
+    "market_rank": "29/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4629,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2097
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0896
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.0783
+      }
+    ]
+  },
+  "CPRT": {
+    "percentile": 82.6,
+    "market_rank": "30/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4433,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2133
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2004
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1467
+      }
+    ]
+  },
+  "STX": {
+    "percentile": 82.0,
+    "market_rank": "31/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4071,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3916
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.2977
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2552
+      }
+    ]
+  },
+  "MCD": {
+    "percentile": 81.4,
+    "market_rank": "32/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.4008,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2012
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0932
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.0769
+      }
+    ]
+  },
+  "IDXX": {
+    "percentile": 80.8,
+    "market_rank": "33/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3919,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.3762
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.083
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0784
+      }
+    ]
+  },
+  "ORCL": {
+    "percentile": 80.2,
+    "market_rank": "34/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3835,
+    "top_factors": [
       {
         "factor": "MA20",
         "direction": "bullish",
         "shap": 0.2802
       },
       {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2025
-      }
-    ]
-  },
-  "WDC": {
-    "percentile": 98.2,
-    "market_rank": "4/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.2913,
-    "top_factors": [
-      {
         "factor": "ROC20",
         "direction": "bullish",
-        "shap": 0.66
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.4779
+        "shap": 0.1716
       },
       {
         "factor": "RSV20",
         "direction": "bullish",
-        "shap": 0.24
-      }
-    ]
-  },
-  "MRNA": {
-    "percentile": 97.6,
-    "market_rank": "5/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.2587,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.4737
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.3607
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.2887
-      }
-    ]
-  },
-  "APP": {
-    "percentile": 97.0,
-    "market_rank": "6/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.1637,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.4591
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.3062
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.198
-      }
-    ]
-  },
-  "FTNT": {
-    "percentile": 96.4,
-    "market_rank": "7/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.1594,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.66
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2895
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1981
-      }
-    ]
-  },
-  "AXON": {
-    "percentile": 95.8,
-    "market_rank": "8/167",
-    "date": "2026-12-17",
-    "alpha_score": 1.0565,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.66
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2784
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.238
-      }
-    ]
-  },
-  "PLTR": {
-    "percentile": 95.2,
-    "market_rank": "9/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.9952,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.5022
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2419
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2325
-      }
-    ]
-  },
-  "MPWR": {
-    "percentile": 94.6,
-    "market_rank": "10/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.9919,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.356
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3387
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2473
-      }
-    ]
-  },
-  "AVGO": {
-    "percentile": 94.0,
-    "market_rank": "11/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8996,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.367
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2498
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1943
-      }
-    ]
-  },
-  "IBM": {
-    "percentile": 93.4,
-    "market_rank": "12/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8985,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.378
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2034
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.1321
-      }
-    ]
-  },
-  "REGN": {
-    "percentile": 92.8,
-    "market_rank": "13/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.867,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.3097
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.2318
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1622
-      }
-    ]
-  },
-  "SNPS": {
-    "percentile": 92.2,
-    "market_rank": "14/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8627,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2484
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2029
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1816
-      }
-    ]
-  },
-  "ANET": {
-    "percentile": 91.6,
-    "market_rank": "15/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8611,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3344
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.2664
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2502
-      }
-    ]
-  },
-  "AMT": {
-    "percentile": 91.0,
-    "market_rank": "16/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8209,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2337
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1927
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1141
-      }
-    ]
-  },
-  "STX": {
-    "percentile": 90.4,
-    "market_rank": "17/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.811,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.4581
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3862
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.284
-      }
-    ]
-  },
-  "LITE": {
-    "percentile": 89.8,
-    "market_rank": "18/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.8078,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.5573
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.48
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2498
-      }
-    ]
-  },
-  "MU": {
-    "percentile": 89.2,
-    "market_rank": "19/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.7897,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.4506
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.4414
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2267
-      }
-    ]
-  },
-  "META": {
-    "percentile": 88.6,
-    "market_rank": "20/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.7861,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.2877
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2248
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2035
-      }
-    ]
-  },
-  "MRVL": {
-    "percentile": 88.0,
-    "market_rank": "21/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.6558,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.4397
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.4128
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.2899
-      }
-    ]
-  },
-  "SPCX": {
-    "percentile": 87.3,
-    "market_rank": "22/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5914,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2487
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2109
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.116
-      }
-    ]
-  },
-  "DDOG": {
-    "percentile": 86.7,
-    "market_rank": "23/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5595,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.4187
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2756
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2408
-      }
-    ]
-  },
-  "TMO": {
-    "percentile": 86.1,
-    "market_rank": "24/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5486,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2141
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.103
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0651
-      }
-    ]
-  },
-  "AMGN": {
-    "percentile": 85.5,
-    "market_rank": "25/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5452,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2008
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1314
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1062
-      }
-    ]
-  },
-  "ORCL": {
-    "percentile": 84.9,
-    "market_rank": "26/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5368,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.287
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2345
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1343
-      }
-    ]
-  },
-  "CEG": {
-    "percentile": 84.3,
-    "market_rank": "27/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5094,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2154
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1784
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0753
-      }
-    ]
-  },
-  "CDNS": {
-    "percentile": 83.7,
-    "market_rank": "28/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.5033,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2261
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1164
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.0975
-      }
-    ]
-  },
-  "NXPI": {
-    "percentile": 83.1,
-    "market_rank": "29/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4752,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.195
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1641
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1435
-      }
-    ]
-  },
-  "CTAS": {
-    "percentile": 82.5,
-    "market_rank": "30/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.47,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2086
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1333
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.0654
-      }
-    ]
-  },
-  "VZ": {
-    "percentile": 81.9,
-    "market_rank": "31/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4363,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1327
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.0918
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0901
-      }
-    ]
-  },
-  "DHR": {
-    "percentile": 81.3,
-    "market_rank": "32/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4222,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1735
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0908
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0662
-      }
-    ]
-  },
-  "CPRT": {
-    "percentile": 80.7,
-    "market_rank": "33/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4219,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1789
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1601
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.088
-      }
-    ]
-  },
-  "PDD": {
-    "percentile": 80.1,
-    "market_rank": "34/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4139,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.2332
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.2269
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1215
-      }
-    ]
-  },
-  "DIS": {
-    "percentile": 79.5,
-    "market_rank": "35/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.4106,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2627
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.0706
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0566
-      }
-    ]
-  },
-  "ALNY": {
-    "percentile": 78.9,
-    "market_rank": "36/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3892,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.2949
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.2727
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.2487
-      }
-    ]
-  },
-  "ABNB": {
-    "percentile": 78.3,
-    "market_rank": "37/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3812,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2515
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0771
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0659
-      }
-    ]
-  },
-  "IDXX": {
-    "percentile": 77.7,
-    "market_rank": "38/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3753,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.3857
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0695
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0511
-      }
-    ]
-  },
-  "MCD": {
-    "percentile": 77.1,
-    "market_rank": "39/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3743,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2136
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.078
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0688
-      }
-    ]
-  },
-  "PG": {
-    "percentile": 76.5,
-    "market_rank": "40/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3676,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2059
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.1356
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.075
-      }
-    ]
-  },
-  "ARM": {
-    "percentile": 75.9,
-    "market_rank": "41/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.3387,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.388
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3318
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2507
-      }
-    ]
-  },
-  "HONA": {
-    "percentile": 75.3,
-    "market_rank": "42/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.2623,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.134
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1281
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0778
+        "shap": 0.1431
       }
     ]
   },
   "CMCSA": {
-    "percentile": 74.7,
-    "market_rank": "43/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.2561,
+    "percentile": 79.6,
+    "market_rank": "35/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.363,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.1821
+        "shap": 0.2172
       },
       {
         "factor": "CORR20",
         "direction": "bullish",
-        "shap": 0.16
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0587
-      }
-    ]
-  },
-  "TER": {
-    "percentile": 74.1,
-    "market_rank": "44/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.2531,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.311
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.2324
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.215
-      }
-    ]
-  },
-  "FER": {
-    "percentile": 73.5,
-    "market_rank": "45/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.213,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.1438
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1358
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0588
-      }
-    ]
-  },
-  "MA": {
-    "percentile": 72.9,
-    "market_rank": "46/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.205,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.187
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0614
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.057
-      }
-    ]
-  },
-  "V": {
-    "percentile": 72.3,
-    "market_rank": "47/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1989,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2058
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0785
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0527
-      }
-    ]
-  },
-  "GE": {
-    "percentile": 71.7,
-    "market_rank": "48/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1785,
-    "top_factors": [
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.117
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0713
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0656
-      }
-    ]
-  },
-  "CCEP": {
-    "percentile": 71.1,
-    "market_rank": "49/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1776,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2203
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0708
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0611
-      }
-    ]
-  },
-  "MCHP": {
-    "percentile": 70.5,
-    "market_rank": "50/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1712,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1428
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1309
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1186
-      }
-    ]
-  },
-  "GM": {
-    "percentile": 69.9,
-    "market_rank": "51/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1674,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0891
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.053
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.0521
-      }
-    ]
-  },
-  "TXN": {
-    "percentile": 69.3,
-    "market_rank": "52/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1637,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1638
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1042
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.0785
-      }
-    ]
-  },
-  "ADP": {
-    "percentile": 68.7,
-    "market_rank": "53/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1624,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2013
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0559
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0554
-      }
-    ]
-  },
-  "SO": {
-    "percentile": 68.1,
-    "market_rank": "54/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1441,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1459
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1396
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.1304
-      }
-    ]
-  },
-  "ALAB": {
-    "percentile": 67.5,
-    "market_rank": "55/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1337,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3798
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.3075
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.2373
-      }
-    ]
-  },
-  "QCOM": {
-    "percentile": 66.9,
-    "market_rank": "56/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1214,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1111
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1054
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0756
-      }
-    ]
-  },
-  "MRK": {
-    "percentile": 66.3,
-    "market_rank": "57/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1078,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0967
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.0434
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0431
-      }
-    ]
-  },
-  "BRK-B": {
-    "percentile": 65.7,
-    "market_rank": "58/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1068,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1492
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0741
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0694
-      }
-    ]
-  },
-  "GD": {
-    "percentile": 65.1,
-    "market_rank": "59/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1063,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1301
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.086
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0836
-      }
-    ]
-  },
-  "RKLB": {
-    "percentile": 64.5,
-    "market_rank": "60/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.1047,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1604
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.133
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1314
-      }
-    ]
-  },
-  "AEP": {
-    "percentile": 63.9,
-    "market_rank": "61/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0753,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1081
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0834
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0806
-      }
-    ]
-  },
-  "DASH": {
-    "percentile": 63.3,
-    "market_rank": "62/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0743,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0829
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.0698
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0596
-      }
-    ]
-  },
-  "HON": {
-    "percentile": 62.7,
-    "market_rank": "63/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0562,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0776
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0755
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0684
-      }
-    ]
-  },
-  "MO": {
-    "percentile": 62.0,
-    "market_rank": "64/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0559,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1307
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0476
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0415
-      }
-    ]
-  },
-  "ABBV": {
-    "percentile": 61.4,
-    "market_rank": "65/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0505,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1133
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0895
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0798
-      }
-    ]
-  },
-  "KLAC": {
-    "percentile": 60.8,
-    "market_rank": "66/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0444,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1726
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1609
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1273
-      }
-    ]
-  },
-  "PEP": {
-    "percentile": 60.2,
-    "market_rank": "67/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0366,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0916
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.0805
+        "shap": 0.2119
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.0754
+        "shap": -0.0473
       }
     ]
   },
-  "AMZN": {
-    "percentile": 59.6,
-    "market_rank": "68/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0365,
+  "DDOG": {
+    "percentile": 79.0,
+    "market_rank": "36/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3399,
     "top_factors": [
       {
         "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0825
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0768
-      },
-      {
-        "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.0728
-      }
-    ]
-  },
-  "CRWV": {
-    "percentile": 59.0,
-    "market_rank": "69/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0304,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.3733
+        "shap": 0.3281
       },
       {
         "factor": "MA20",
         "direction": "bullish",
-        "shap": 0.252
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.2067
-      }
-    ]
-  },
-  "SPY": {
-    "percentile": 58.4,
-    "market_rank": "70/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0185,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0525
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0486
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.0428
-      }
-    ]
-  },
-  "ROP": {
-    "percentile": 57.8,
-    "market_rank": "71/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.015,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.2506
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1812
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1515
-      }
-    ]
-  },
-  "ASML": {
-    "percentile": 57.2,
-    "market_rank": "72/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0093,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1662
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.1404
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1001
-      }
-    ]
-  },
-  "NFLX": {
-    "percentile": 56.6,
-    "market_rank": "73/167",
-    "date": "2026-12-17",
-    "alpha_score": 0.0002,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1201
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.074
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0329
-      }
-    ]
-  },
-  "GEV": {
-    "percentile": 56.0,
-    "market_rank": "74/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.002,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1406
+        "shap": 0.2595
       },
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.1211
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0917
+        "shap": -0.2094
       }
     ]
   },
   "LMT": {
-    "percentile": 55.4,
-    "market_rank": "75/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.003,
+    "percentile": 78.4,
+    "market_rank": "37/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3369,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.149
+        "shap": 0.1842
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0785
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0544
+      }
+    ]
+  },
+  "CRWV": {
+    "percentile": 77.8,
+    "market_rank": "38/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3349,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4687
       },
       {
         "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3507
+      },
+      {
+        "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.0869
+        "shap": -0.3361
+      }
+    ]
+  },
+  "MA": {
+    "percentile": 77.2,
+    "market_rank": "39/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3349,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1673
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1081
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0601
+      }
+    ]
+  },
+  "NFLX": {
+    "percentile": 76.6,
+    "market_rank": "40/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3345,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2013
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.095
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.0919
+      }
+    ]
+  },
+  "BRK-B": {
+    "percentile": 76.0,
+    "market_rank": "41/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3304,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1488
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1215
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1086
+      }
+    ]
+  },
+  "HONA": {
+    "percentile": 75.4,
+    "market_rank": "42/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3247,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1411
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1131
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0924
+      }
+    ]
+  },
+  "ABNB": {
+    "percentile": 74.9,
+    "market_rank": "43/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3163,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1798
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0923
       },
       {
         "factor": "VMA20",
         "direction": "bearish",
-        "shap": -0.0809
+        "shap": -0.0817
+      }
+    ]
+  },
+  "PG": {
+    "percentile": 74.3,
+    "market_rank": "44/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3147,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.2394
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1942
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.096
+      }
+    ]
+  },
+  "ARM": {
+    "percentile": 73.7,
+    "market_rank": "45/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.3059,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.3599
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.3275
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3257
+      }
+    ]
+  },
+  "TMO": {
+    "percentile": 73.1,
+    "market_rank": "46/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2929,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1871
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0801
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.0523
+      }
+    ]
+  },
+  "CDNS": {
+    "percentile": 72.5,
+    "market_rank": "47/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2864,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1475
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.0937
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.0893
+      }
+    ]
+  },
+  "TXN": {
+    "percentile": 71.9,
+    "market_rank": "48/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2857,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.2063
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.1137
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.1108
+      }
+    ]
+  },
+  "ISRG": {
+    "percentile": 71.3,
+    "market_rank": "49/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2409,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1433
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0719
+      },
+      {
+        "factor": "KLEN",
+        "direction": "bearish",
+        "shap": -0.0561
       }
     ]
   },
   "T": {
-    "percentile": 54.8,
-    "market_rank": "76/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0075,
+    "percentile": 70.7,
+    "market_rank": "50/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2342,
     "top_factors": [
       {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0761
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1772
+      },
+      {
+        "factor": "KLEN",
+        "direction": "bullish",
+        "shap": 0.0548
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0545
+      }
+    ]
+  },
+  "NXPI": {
+    "percentile": 70.1,
+    "market_rank": "51/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2318,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.154
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1211
       },
       {
         "factor": "VMA20",
         "direction": "bearish",
-        "shap": -0.0722
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0717
+        "shap": -0.1038
       }
     ]
   },
-  "DUK": {
-    "percentile": 54.2,
-    "market_rank": "77/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0137,
+  "V": {
+    "percentile": 69.5,
+    "market_rank": "52/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2312,
     "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1407
-      },
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.1386
+        "shap": 0.1836
       },
       {
-        "factor": "MA20",
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0999
+      },
+      {
+        "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.0958
+        "shap": -0.0607
+      }
+    ]
+  },
+  "GOOGL": {
+    "percentile": 68.9,
+    "market_rank": "53/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2213,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1676
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1315
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0841
+      }
+    ]
+  },
+  "RTX": {
+    "percentile": 68.3,
+    "market_rank": "54/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.2176,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0978
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0943
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0566
       }
     ]
   },
   "ABT": {
-    "percentile": 53.6,
-    "market_rank": "78/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0196,
+    "percentile": 67.7,
+    "market_rank": "55/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.215,
     "top_factors": [
       {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0591
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0492
-      },
-      {
         "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1564
+      },
+      {
+        "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.0474
+        "shap": -0.0914
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0601
       }
     ]
   },
-  "UPS": {
-    "percentile": 53.0,
-    "market_rank": "79/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0296,
+  "MU": {
+    "percentile": 67.1,
+    "market_rank": "56/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.201,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.4027
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.23
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.201
+      }
+    ]
+  },
+  "TMUS": {
+    "percentile": 66.5,
+    "market_rank": "57/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1916,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1257
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0911
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.085
+      }
+    ]
+  },
+  "AMGN": {
+    "percentile": 65.9,
+    "market_rank": "58/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1877,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.188
+        "shap": 0.1465
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0628
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0549
+      }
+    ]
+  },
+  "GOOG": {
+    "percentile": 65.3,
+    "market_rank": "59/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1769,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1849
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1367
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0739
+      }
+    ]
+  },
+  "CRWD": {
+    "percentile": 64.7,
+    "market_rank": "60/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.157,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.1402
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.0927
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0841
+      }
+    ]
+  },
+  "SPY": {
+    "percentile": 64.1,
+    "market_rank": "61/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1525,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.148
+      },
+      {
+        "factor": "KLEN",
+        "direction": "bullish",
+        "shap": 0.0644
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.0435
+      }
+    ]
+  },
+  "HON": {
+    "percentile": 63.5,
+    "market_rank": "62/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.142,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0931
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.0883
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0772
+      }
+    ]
+  },
+  "DASH": {
+    "percentile": 62.9,
+    "market_rank": "63/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1175,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1021
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0919
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.0743
+      }
+    ]
+  },
+  "UPS": {
+    "percentile": 62.3,
+    "market_rank": "64/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.1004,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2148
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1297
+        "shap": -0.0833
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0485
+      }
+    ]
+  },
+  "FER": {
+    "percentile": 61.7,
+    "market_rank": "65/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0981,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.1668
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1236
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1161
+      }
+    ]
+  },
+  "AMD": {
+    "percentile": 61.1,
+    "market_rank": "66/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.094,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.2786
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.181
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1724
+      }
+    ]
+  },
+  "ADP": {
+    "percentile": 60.5,
+    "market_rank": "67/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.073,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1782
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0892
       },
       {
         "factor": "MA20",
@@ -1816,891 +1540,909 @@
       }
     ]
   },
-  "MNST": {
-    "percentile": 52.4,
-    "market_rank": "80/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0301,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0733
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0685
-      },
-      {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.0459
-      }
-    ]
-  },
-  "GOOG": {
-    "percentile": 51.8,
-    "market_rank": "81/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0327,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.1843
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1451
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0445
-      }
-    ]
-  },
-  "ISRG": {
-    "percentile": 51.2,
-    "market_rank": "82/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0351,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0706
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.062
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0533
-      }
-    ]
-  },
-  "WFC": {
-    "percentile": 50.6,
-    "market_rank": "83/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.036,
-    "top_factors": [
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.1503
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1209
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0814
-      }
-    ]
-  },
-  "EMR": {
-    "percentile": 50.0,
-    "market_rank": "84/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0419,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0662
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0518
-      },
-      {
-        "factor": "KLEN",
-        "direction": "bullish",
-        "shap": 0.0364
-      }
-    ]
-  },
-  "HD": {
-    "percentile": 49.4,
-    "market_rank": "85/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0468,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1552
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1518
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1286
-      }
-    ]
-  },
-  "RTX": {
-    "percentile": 48.8,
-    "market_rank": "86/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0849,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.123
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0687
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0645
-      }
-    ]
-  },
-  "LLY": {
-    "percentile": 48.2,
-    "market_rank": "87/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0854,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.2043
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1845
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1147
-      }
-    ]
-  },
-  "GOOGL": {
-    "percentile": 47.6,
-    "market_rank": "88/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.0934,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bullish",
-        "shap": 0.1391
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1383
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0337
-      }
-    ]
-  },
-  "BKNG": {
-    "percentile": 47.0,
-    "market_rank": "89/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.101,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0817
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0811
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bullish",
-        "shap": 0.0497
-      }
-    ]
-  },
-  "CRWD": {
-    "percentile": 46.4,
-    "market_rank": "90/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1131,
-    "top_factors": [
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0976
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.079
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.0492
-      }
-    ]
-  },
-  "NEE": {
-    "percentile": 45.8,
-    "market_rank": "91/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1238,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1018
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0958
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0911
-      }
-    ]
-  },
   "SCHW": {
-    "percentile": 45.2,
-    "market_rank": "92/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.129,
+    "percentile": 59.9,
+    "market_rank": "68/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0655,
     "top_factors": [
       {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.06
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1356
       },
       {
-        "factor": "STD20",
-        "direction": "bullish",
-        "shap": 0.046
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0633
       },
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.0457
+        "shap": -0.0594
+      }
+    ]
+  },
+  "MCHP": {
+    "percentile": 59.3,
+    "market_rank": "69/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0456,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1489
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1432
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1431
+      }
+    ]
+  },
+  "PEP": {
+    "percentile": 58.7,
+    "market_rank": "70/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0347,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1541
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1406
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.0926
+      }
+    ]
+  },
+  "BLK": {
+    "percentile": 58.1,
+    "market_rank": "71/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0295,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1137
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0991
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0604
+      }
+    ]
+  },
+  "PDD": {
+    "percentile": 57.5,
+    "market_rank": "72/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0242,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1377
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.061
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0581
+      }
+    ]
+  },
+  "ALNY": {
+    "percentile": 56.9,
+    "market_rank": "73/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0239,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.2886
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1857
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1501
+      }
+    ]
+  },
+  "MELI": {
+    "percentile": 56.3,
+    "market_rank": "74/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0224,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1267
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.063
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0388
       }
     ]
   },
   "MMM": {
-    "percentile": 44.6,
-    "market_rank": "93/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1295,
+    "percentile": 55.7,
+    "market_rank": "75/168",
+    "date": "2026-12-21",
+    "alpha_score": 0.0182,
     "top_factors": [
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.1049
-      },
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.1032
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0844
-      }
-    ]
-  },
-  "LIN": {
-    "percentile": 44.0,
-    "market_rank": "94/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1367,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1376
+        "shap": 0.1057
       },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.1152
+        "shap": -0.0755
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.0929
+        "shap": -0.0669
       }
     ]
   },
-  "COST": {
-    "percentile": 43.4,
-    "market_rank": "95/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1421,
+  "GEV": {
+    "percentile": 55.1,
+    "market_rank": "76/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.002,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.1573
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1409
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.125
+      }
+    ]
+  },
+  "CTAS": {
+    "percentile": 54.5,
+    "market_rank": "77/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0103,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.1924
+        "shap": 0.1257
       },
       {
-        "factor": "RSV20",
+        "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1478
+        "shap": -0.1082
       },
       {
-        "factor": "MA20",
+        "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.1275
+        "shap": -0.0709
       }
     ]
   },
-  "VRTX": {
-    "percentile": 42.8,
-    "market_rank": "96/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1454,
+  "ASML": {
+    "percentile": 53.9,
+    "market_rank": "78/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0148,
     "top_factors": [
       {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1649
+      },
+      {
         "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1385
+      },
+      {
+        "factor": "MA20",
+        "direction": "bullish",
+        "shap": 0.091
+      }
+    ]
+  },
+  "AEP": {
+    "percentile": 53.3,
+    "market_rank": "79/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.017,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.143
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1279
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1097
+      }
+    ]
+  },
+  "EMR": {
+    "percentile": 52.7,
+    "market_rank": "80/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0281,
+    "top_factors": [
+      {
+        "factor": "VMA20",
         "direction": "bearish",
         "shap": -0.0577
       },
       {
         "factor": "ROC60",
         "direction": "bullish",
-        "shap": 0.0554
+        "shap": 0.044
       },
       {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0503
-      }
-    ]
-  },
-  "CAT": {
-    "percentile": 42.2,
-    "market_rank": "97/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1728,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.2642
-      },
-      {
-        "factor": "RSV20",
+        "factor": "KLEN",
         "direction": "bullish",
-        "shap": 0.074
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0508
-      }
-    ]
-  },
-  "DELL": {
-    "percentile": 41.6,
-    "market_rank": "98/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1876,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.3302
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.2331
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.1617
-      }
-    ]
-  },
-  "KO": {
-    "percentile": 41.0,
-    "market_rank": "99/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.1898,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1568
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1203
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0913
-      }
-    ]
-  },
-  "ODFL": {
-    "percentile": 40.4,
-    "market_rank": "100/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2024,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1062
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1035
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.097
-      }
-    ]
-  },
-  "ADI": {
-    "percentile": 39.8,
-    "market_rank": "101/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2042,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1166
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.1091
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0928
-      }
-    ]
-  },
-  "FAST": {
-    "percentile": 39.2,
-    "market_rank": "102/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2076,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0755
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0593
-      }
-    ]
-  },
-  "SBUX": {
-    "percentile": 38.6,
-    "market_rank": "103/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2115,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1399
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1302
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1302
-      }
-    ]
-  },
-  "LOW": {
-    "percentile": 38.0,
-    "market_rank": "104/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2167,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1895
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1659
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1561
-      }
-    ]
-  },
-  "MELI": {
-    "percentile": 37.3,
-    "market_rank": "105/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2208,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1642
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0666
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0431
-      }
-    ]
-  },
-  "PAYX": {
-    "percentile": 36.7,
-    "market_rank": "106/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2238,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1317
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1256
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1239
-      }
-    ]
-  },
-  "AMD": {
-    "percentile": 36.1,
-    "market_rank": "107/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2244,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.3114
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1423
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.1322
-      }
-    ]
-  },
-  "UNP": {
-    "percentile": 35.5,
-    "market_rank": "108/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2279,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1662
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1636
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1194
-      }
-    ]
-  },
-  "BLK": {
-    "percentile": 34.9,
-    "market_rank": "109/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2337,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.145
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0912
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0842
-      }
-    ]
-  },
-  "FDX": {
-    "percentile": 34.3,
-    "market_rank": "110/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2478,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1412
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0967
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0874
-      }
-    ]
-  },
-  "MDT": {
-    "percentile": 33.7,
-    "market_rank": "111/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2527,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1714
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.0973
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.0864
-      }
-    ]
-  },
-  "EXC": {
-    "percentile": 33.1,
-    "market_rank": "112/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2557,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1286
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1248
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.107
-      }
-    ]
-  },
-  "UNH": {
-    "percentile": 32.5,
-    "market_rank": "113/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.258,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.2069
-      },
-      {
-        "factor": "VMA20",
-        "direction": "bearish",
-        "shap": -0.0872
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bullish",
-        "shap": 0.0579
-      }
-    ]
-  },
-  "XEL": {
-    "percentile": 31.9,
-    "market_rank": "114/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2799,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1296
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1278
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1013
-      }
-    ]
-  },
-  "BAC": {
-    "percentile": 31.3,
-    "market_rank": "115/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2812,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1386
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1247
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0582
-      }
-    ]
-  },
-  "GEHC": {
-    "percentile": 30.7,
-    "market_rank": "116/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2835,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bullish",
-        "shap": 0.1935
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1928
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1594
-      }
-    ]
-  },
-  "ORLY": {
-    "percentile": 30.1,
-    "market_rank": "117/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2874,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1594
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1349
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1255
+        "shap": 0.027
       }
     ]
   },
   "AAPL": {
-    "percentile": 29.5,
-    "market_rank": "118/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2914,
+    "percentile": 52.1,
+    "market_rank": "81/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0511,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.132
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.0929
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0692
+      }
+    ]
+  },
+  "ROP": {
+    "percentile": 51.5,
+    "market_rank": "82/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0519,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.2587
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1871
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1697
+      }
+    ]
+  },
+  "ABBV": {
+    "percentile": 50.9,
+    "market_rank": "83/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0524,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1235
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1025
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.072
+      }
+    ]
+  },
+  "BKNG": {
+    "percentile": 50.3,
+    "market_rank": "84/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0844,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1105
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.0763
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0577
+      }
+    ]
+  },
+  "MO": {
+    "percentile": 49.7,
+    "market_rank": "85/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.0875,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1104
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1098
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.0803
+      }
+    ]
+  },
+  "TSLA": {
+    "percentile": 49.1,
+    "market_rank": "86/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.097,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.089
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.074
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.0636
+      }
+    ]
+  },
+  "SBUX": {
+    "percentile": 48.5,
+    "market_rank": "87/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1028,
     "top_factors": [
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1646
+        "shap": -0.1463
       },
+      {
+        "factor": "CORR20",
+        "direction": "bullish",
+        "shap": 0.1299
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1249
+      }
+    ]
+  },
+  "WFC": {
+    "percentile": 47.9,
+    "market_rank": "88/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1038,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1368
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0673
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0452
+      }
+    ]
+  },
+  "UNH": {
+    "percentile": 47.3,
+    "market_rank": "89/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1132,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0791
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.0492
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0489
+      }
+    ]
+  },
+  "BKR": {
+    "percentile": 46.7,
+    "market_rank": "90/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1327,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1399
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.0881
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0772
+      }
+    ]
+  },
+  "UNP": {
+    "percentile": 46.1,
+    "market_rank": "91/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1347,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.15
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1473
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1168
+      }
+    ]
+  },
+  "XOM": {
+    "percentile": 45.5,
+    "market_rank": "92/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1606,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1689
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0742
+      },
+      {
+        "factor": "STD20",
+        "direction": "bullish",
+        "shap": 0.0378
+      }
+    ]
+  },
+  "COST": {
+    "percentile": 44.9,
+    "market_rank": "93/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1611,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1891
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1553
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1469
+      }
+    ]
+  },
+  "CAT": {
+    "percentile": 44.3,
+    "market_rank": "94/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1651,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.2581
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.0911
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.0849
+      }
+    ]
+  },
+  "TER": {
+    "percentile": 43.7,
+    "market_rank": "95/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1675,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.348
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1688
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1298
+      }
+    ]
+  },
+  "NEE": {
+    "percentile": 43.1,
+    "market_rank": "96/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1752,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1409
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.0998
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.098
+      }
+    ]
+  },
+  "LIN": {
+    "percentile": 42.5,
+    "market_rank": "97/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1759,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.132
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.106
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1004
+      }
+    ]
+  },
+  "SO": {
+    "percentile": 41.9,
+    "market_rank": "98/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1768,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1564
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1459
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.128
+      }
+    ]
+  },
+  "COP": {
+    "percentile": 41.3,
+    "market_rank": "99/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.187,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.172
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.0718
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0661
+      }
+    ]
+  },
+  "ADI": {
+    "percentile": 40.7,
+    "market_rank": "100/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1875,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.1237
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1167
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bullish",
+        "shap": 0.1079
+      }
+    ]
+  },
+  "PAYX": {
+    "percentile": 40.1,
+    "market_rank": "101/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.1958,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.24
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2002
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1801
+      }
+    ]
+  },
+  "ALAB": {
+    "percentile": 39.5,
+    "market_rank": "102/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2015,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.3461
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.2473
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.21
+      }
+    ]
+  },
+  "QCOM": {
+    "percentile": 38.9,
+    "market_rank": "103/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2106,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1522
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.064
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.0361
+      }
+    ]
+  },
+  "AXP": {
+    "percentile": 38.3,
+    "market_rank": "104/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2116,
+    "top_factors": [
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1895
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1406
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1063
+      }
+    ]
+  },
+  "INTU": {
+    "percentile": 37.7,
+    "market_rank": "105/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2145,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.2394
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.1194
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0952
+      }
+    ]
+  },
+  "FDX": {
+    "percentile": 37.1,
+    "market_rank": "106/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2171,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1342
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.095
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0853
+      }
+    ]
+  },
+  "CVX": {
+    "percentile": 36.5,
+    "market_rank": "107/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2289,
+    "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
@@ -2709,871 +2451,807 @@
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.1318
-      }
-    ]
-  },
-  "WMT": {
-    "percentile": 28.9,
-    "market_rank": "119/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.2994,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1777
+        "shap": -0.0764
       },
       {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1334
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1308
-      }
-    ]
-  },
-  "MAR": {
-    "percentile": 28.3,
-    "market_rank": "120/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3151,
-    "top_factors": [
-      {
-        "factor": "ROC60",
+        "factor": "STD20",
         "direction": "bullish",
-        "shap": 0.1663
-      },
+        "shap": 0.039
+      }
+    ]
+  },
+  "LLY": {
+    "percentile": 35.9,
+    "market_rank": "108/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2339,
+    "top_factors": [
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1642
+        "shap": -0.1976
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1514
-      }
-    ]
-  },
-  "GILD": {
-    "percentile": 27.7,
-    "market_rank": "121/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3258,
-    "top_factors": [
+        "shap": -0.1669
+      },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.2056
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1881
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.178
-      }
-    ]
-  },
-  "DXCM": {
-    "percentile": 27.1,
-    "market_rank": "122/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3309,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1754
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.0943
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.0615
+        "shap": -0.1611
       }
     ]
   },
   "DE": {
-    "percentile": 26.5,
-    "market_rank": "123/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3351,
+    "percentile": 35.3,
+    "market_rank": "109/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2378,
     "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1195
-      },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.1107
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1008
-      }
-    ]
-  },
-  "MDLZ": {
-    "percentile": 25.9,
-    "market_rank": "124/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3493,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1721
+        "shap": -0.0951
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1427
+        "shap": -0.0846
       },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1309
-      }
-    ]
-  },
-  "TSLA": {
-    "percentile": 25.3,
-    "market_rank": "125/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3563,
-    "top_factors": [
       {
         "factor": "VMA20",
         "direction": "bearish",
-        "shap": -0.0885
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0782
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.059
+        "shap": -0.0728
       }
     ]
   },
-  "INTC": {
-    "percentile": 24.7,
-    "market_rank": "126/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3674,
+  "BAC": {
+    "percentile": 34.7,
+    "market_rank": "110/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2403,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.4891
+        "shap": -0.1423
       },
       {
         "factor": "ROC20",
-        "direction": "bullish",
-        "shap": 0.1365
-      },
-      {
-        "factor": "STD20",
         "direction": "bearish",
-        "shap": -0.1146
-      }
-    ]
-  },
-  "AXP": {
-    "percentile": 24.1,
-    "market_rank": "127/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3675,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1331
+        "shap": -0.1237
       },
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.125
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0886
+        "shap": -0.0581
       }
     ]
   },
   "GS": {
-    "percentile": 23.5,
-    "market_rank": "128/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3778,
+    "percentile": 34.1,
+    "market_rank": "111/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2405,
     "top_factors": [
       {
-        "factor": "ROC20",
+        "factor": "VMA20",
         "direction": "bearish",
-        "shap": -0.1477
+        "shap": -0.097
       },
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.0926
+        "shap": -0.0956
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.0616
+      }
+    ]
+  },
+  "MNST": {
+    "percentile": 33.5,
+    "market_rank": "112/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2458,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1338
       },
       {
         "factor": "VMA20",
         "direction": "bearish",
-        "shap": -0.0833
+        "shap": -0.079
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.0672
       }
     ]
   },
-  "BNY": {
-    "percentile": 22.9,
-    "market_rank": "129/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.3993,
+  "GEHC": {
+    "percentile": 32.9,
+    "market_rank": "113/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2512,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1386
+        "shap": -0.1834
       },
       {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.0946
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.0912
-      }
-    ]
-  },
-  "CVX": {
-    "percentile": 22.3,
-    "market_rank": "130/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.405,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1354
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1729
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1265
-      },
+        "shap": -0.1504
+      }
+    ]
+  },
+  "DUK": {
+    "percentile": 32.3,
+    "market_rank": "114/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.254,
+    "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1109
-      }
-    ]
-  },
-  "CVS": {
-    "percentile": 21.7,
-    "market_rank": "131/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4286,
-    "top_factors": [
+        "shap": -0.1787
+      },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1173
+        "shap": -0.1663
       },
       {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1119
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.102
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1253
       }
     ]
   },
-  "PCAR": {
-    "percentile": 21.1,
-    "market_rank": "132/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4299,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.165
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.114
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1007
-      }
-    ]
-  },
-  "TMUS": {
-    "percentile": 20.5,
-    "market_rank": "133/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4326,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1476
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1291
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1
-      }
-    ]
-  },
-  "BKR": {
-    "percentile": 19.9,
-    "market_rank": "134/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4435,
+  "DELL": {
+    "percentile": 31.7,
+    "market_rank": "115/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.259,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.1755
+        "shap": -0.33
       },
       {
-        "factor": "CORR20",
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.3005
+      },
+      {
+        "factor": "STD20",
         "direction": "bearish",
-        "shap": -0.1271
+        "shap": -0.1677
+      }
+    ]
+  },
+  "HD": {
+    "percentile": 31.1,
+    "market_rank": "116/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2705,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2317
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1778
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.0866
+        "shap": -0.1719
       }
     ]
   },
   "PYPL": {
-    "percentile": 19.3,
-    "market_rank": "135/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.45,
+    "percentile": 30.5,
+    "market_rank": "117/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2805,
     "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1458
-      },
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.1342
+        "shap": -0.1006
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1259
+        "shap": -0.0965
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0924
       }
     ]
   },
-  "SNDK": {
-    "percentile": 18.7,
-    "market_rank": "136/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4515,
+  "KLAC": {
+    "percentile": 29.9,
+    "market_rank": "118/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2817,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.54
+        "shap": -0.1884
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1152
       },
       {
         "factor": "STD20",
         "direction": "bearish",
-        "shap": -0.1893
-      },
-      {
-        "factor": "MA20",
-        "direction": "bullish",
-        "shap": 0.1654
+        "shap": -0.1067
       }
     ]
   },
-  "PM": {
-    "percentile": 18.1,
-    "market_rank": "137/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4515,
+  "WMT": {
+    "percentile": 29.3,
+    "market_rank": "119/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.282,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.169
+        "shap": -0.2023
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1581
+        "shap": -0.1697
       },
       {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1422
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1357
       }
     ]
   },
-  "MS": {
-    "percentile": 17.5,
-    "market_rank": "138/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4526,
+  "MSFT": {
+    "percentile": 28.7,
+    "market_rank": "120/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.2877,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1736
+        "shap": -0.2114
       },
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.1166
+        "shap": -0.0881
       },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.0627
+      }
+    ]
+  },
+  "KO": {
+    "percentile": 28.1,
+    "market_rank": "121/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.293,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2021
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1882
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1042
+      }
+    ]
+  },
+  "XEL": {
+    "percentile": 27.5,
+    "market_rank": "122/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3091,
+    "top_factors": [
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.0854
+        "shap": -0.1856
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1505
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1279
+      }
+    ]
+  },
+  "ODFL": {
+    "percentile": 26.9,
+    "market_rank": "123/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3193,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1174
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1145
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1016
       }
     ]
   },
   "CSX": {
-    "percentile": 16.9,
-    "market_rank": "139/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.47,
+    "percentile": 26.3,
+    "market_rank": "124/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3258,
     "top_factors": [
       {
         "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1824
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1733
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.147
-      }
-    ]
-  },
-  "TRI": {
-    "percentile": 16.3,
-    "market_rank": "140/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4814,
-    "top_factors": [
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1665
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1664
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1119
-      }
-    ]
-  },
-  "LRCX": {
-    "percentile": 15.7,
-    "market_rank": "141/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4862,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.3165
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1341
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.1114
-      }
-    ]
-  },
-  "JPM": {
-    "percentile": 15.1,
-    "market_rank": "142/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4868,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1689
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1258
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1024
-      }
-    ]
-  },
-  "XOM": {
-    "percentile": 14.5,
-    "market_rank": "143/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4892,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.155
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1343
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.132
-      }
-    ]
-  },
-  "TTWO": {
-    "percentile": 13.9,
-    "market_rank": "144/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4894,
-    "top_factors": [
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.2066
-      },
-      {
-        "factor": "RSV20",
         "direction": "bearish",
         "shap": -0.1568
       },
       {
-        "factor": "ROC20",
+        "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1257
-      }
-    ]
-  },
-  "COF": {
-    "percentile": 13.3,
-    "market_rank": "145/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4944,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1901
+        "shap": -0.154
       },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.1136
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1077
+        "shap": -0.134
       }
     ]
   },
-  "WDAY": {
-    "percentile": 12.7,
-    "market_rank": "146/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4962,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.196
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1432
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1288
-      }
-    ]
-  },
-  "JNJ": {
-    "percentile": 12.0,
-    "market_rank": "147/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.4978,
+  "MAR": {
+    "percentile": 25.7,
+    "market_rank": "125/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3267,
     "top_factors": [
       {
         "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1901
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.161
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1279
-      }
-    ]
-  },
-  "COP": {
-    "percentile": 11.4,
-    "market_rank": "148/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.5001,
-    "top_factors": [
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1694
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1352
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1325
-      }
-    ]
-  },
-  "KDP": {
-    "percentile": 10.8,
-    "market_rank": "149/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.5052,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.152
-      },
-      {
-        "factor": "CORR20",
-        "direction": "bearish",
-        "shap": -0.1433
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1209
-      }
-    ]
-  },
-  "C": {
-    "percentile": 10.2,
-    "market_rank": "150/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.5194,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.181
-      },
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1424
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1124
-      }
-    ]
-  },
-  "AMAT": {
-    "percentile": 9.6,
-    "market_rank": "151/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.5529,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.2779
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.169
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.1076
-      }
-    ]
-  },
-  "PFE": {
-    "percentile": 9.0,
-    "market_rank": "152/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.6109,
-    "top_factors": [
-      {
-        "factor": "MA20",
         "direction": "bearish",
         "shap": -0.1757
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.172
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1666
-      }
-    ]
-  },
-  "ROST": {
-    "percentile": 8.4,
-    "market_rank": "153/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.6152,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.2876
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1235
+        "shap": -0.1505
       },
       {
         "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.1185
+        "direction": "bullish",
+        "shap": 0.1474
       }
     ]
   },
-  "FANG": {
-    "percentile": 7.8,
-    "market_rank": "154/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.6165,
+  "MS": {
+    "percentile": 25.1,
+    "market_rank": "126/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3475,
     "top_factors": [
       {
-        "factor": "RSV20",
+        "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.1556
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1543
+        "shap": -0.1139
       },
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.1439
-      }
-    ]
-  },
-  "MSFT": {
-    "percentile": 7.2,
-    "market_rank": "155/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.6277,
-    "top_factors": [
+        "shap": -0.1107
+      },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.3024
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1467
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1459
+        "shap": -0.1042
       }
     ]
   },
-  "NBIS": {
-    "percentile": 6.6,
-    "market_rank": "156/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.639,
+  "C": {
+    "percentile": 24.6,
+    "market_rank": "127/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3606,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.5153
+        "shap": -0.1463
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1291
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.089
+      }
+    ]
+  },
+  "JPM": {
+    "percentile": 24.0,
+    "market_rank": "128/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3608,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1531
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1524
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.0873
+      }
+    ]
+  },
+  "LOW": {
+    "percentile": 23.4,
+    "market_rank": "129/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3613,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2342
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1907
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1655
+      }
+    ]
+  },
+  "FAST": {
+    "percentile": 22.8,
+    "market_rank": "130/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3635,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1639
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.104
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1012
+      }
+    ]
+  },
+  "VRTX": {
+    "percentile": 22.2,
+    "market_rank": "131/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3776,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1305
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1023
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.093
+      }
+    ]
+  },
+  "BA": {
+    "percentile": 21.6,
+    "market_rank": "132/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3862,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1602
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1283
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bullish",
+        "shap": 0.0926
+      }
+    ]
+  },
+  "CCEP": {
+    "percentile": 21.0,
+    "market_rank": "133/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3966,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2748
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1518
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.1411
+      }
+    ]
+  },
+  "EXC": {
+    "percentile": 20.4,
+    "market_rank": "134/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.3997,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1943
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1602
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1252
+      }
+    ]
+  },
+  "PCAR": {
+    "percentile": 19.8,
+    "market_rank": "135/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4053,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1807
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1051
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.0955
+      }
+    ]
+  },
+  "CVS": {
+    "percentile": 19.2,
+    "market_rank": "136/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4084,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1625
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1256
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.116
+      }
+    ]
+  },
+  "MRK": {
+    "percentile": 18.6,
+    "market_rank": "137/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4299,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1745
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.1218
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1047
+      }
+    ]
+  },
+  "ACN": {
+    "percentile": 18.0,
+    "market_rank": "138/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4321,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bullish",
+        "shap": 0.251
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.2205
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2112
+      }
+    ]
+  },
+  "MDLZ": {
+    "percentile": 17.4,
+    "market_rank": "139/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4502,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2125
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2102
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1519
+      }
+    ]
+  },
+  "BNY": {
+    "percentile": 16.8,
+    "market_rank": "140/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4601,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1425
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1226
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1071
+      }
+    ]
+  },
+  "COF": {
+    "percentile": 16.2,
+    "market_rank": "141/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4734,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.201
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1219
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1207
+      }
+    ]
+  },
+  "NVDA": {
+    "percentile": 15.6,
+    "market_rank": "142/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4801,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.3332
       },
       {
         "factor": "STD20",
@@ -3581,262 +3259,607 @@
         "shap": -0.21
       },
       {
-        "factor": "MA20",
+        "factor": "CORR20",
         "direction": "bullish",
-        "shap": 0.1679
+        "shap": 0.1693
       }
     ]
   },
-  "ADSK": {
-    "percentile": 6.0,
-    "market_rank": "157/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.7074,
+  "MDT": {
+    "percentile": 15.0,
+    "market_rank": "143/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4806,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.3066
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.2081
+        "shap": -0.2411
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.17
-      }
-    ]
-  },
-  "UBER": {
-    "percentile": 5.4,
-    "market_rank": "158/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.7114,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.3209
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1714
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1346
-      }
-    ]
-  },
-  "USB": {
-    "percentile": 4.8,
-    "market_rank": "159/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.719,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.2521
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.1773
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.1505
-      }
-    ]
-  },
-  "NVDA": {
-    "percentile": 4.2,
-    "market_rank": "160/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.7376,
-    "top_factors": [
-      {
-        "factor": "ROC60",
-        "direction": "bearish",
-        "shap": -0.3553
-      },
-      {
-        "factor": "STD20",
-        "direction": "bearish",
-        "shap": -0.2053
-      },
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.1994
-      }
-    ]
-  },
-  "INTU": {
-    "percentile": 3.6,
-    "market_rank": "161/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.7401,
-    "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.2831
+        "shap": -0.1558
       },
       {
         "factor": "CORR20",
         "direction": "bearish",
-        "shap": -0.2108
-      },
-      {
-        "factor": "RSV20",
-        "direction": "bearish",
-        "shap": -0.142
+        "shap": -0.0979
       }
     ]
   },
-  "BA": {
-    "percentile": 3.0,
-    "market_rank": "162/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.7778,
+  "UBER": {
+    "percentile": 14.4,
+    "market_rank": "144/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4913,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2035
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.137
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1094
+      }
+    ]
+  },
+  "INTC": {
+    "percentile": 13.8,
+    "market_rank": "145/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.4961,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.2062
+        "shap": -0.4722
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1229
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1083
+      }
+    ]
+  },
+  "TTWO": {
+    "percentile": 13.2,
+    "market_rank": "146/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5366,
+    "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.2019
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1698
+        "shap": -0.1535
       },
       {
-        "factor": "MA20",
+        "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.1634
+        "shap": -0.1298
       }
     ]
   },
-  "ADBE": {
-    "percentile": 2.4,
-    "market_rank": "163/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.8372,
+  "GILD": {
+    "percentile": 12.6,
+    "market_rank": "147/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5371,
     "top_factors": [
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.24
+        "shap": -0.2218
       },
       {
         "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.2202
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.203
+      }
+    ]
+  },
+  "WDAY": {
+    "percentile": 12.0,
+    "market_rank": "148/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5553,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2098
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1253
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1237
+      }
+    ]
+  },
+  "FANG": {
+    "percentile": 11.4,
+    "market_rank": "149/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5718,
+    "top_factors": [
+      {
+        "factor": "ROC20",
         "direction": "bearish",
         "shap": -0.17
       },
       {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1427
+      },
+      {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1512
+        "shap": -0.1247
       }
     ]
   },
-  "BMY": {
-    "percentile": 1.8,
-    "market_rank": "164/167",
-    "date": "2026-12-17",
-    "alpha_score": -0.8388,
+  "PM": {
+    "percentile": 10.8,
+    "market_rank": "150/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5721,
     "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1581
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1495
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1369
+      }
+    ]
+  },
+  "TRI": {
+    "percentile": 10.2,
+    "market_rank": "151/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5761,
+    "top_factors": [
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2154
+      },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.2519
+        "shap": -0.2059
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.2177
+        "shap": -0.1669
+      }
+    ]
+  },
+  "USB": {
+    "percentile": 9.6,
+    "market_rank": "152/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5766,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2238
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1657
       },
       {
         "factor": "RSV20",
         "direction": "bearish",
-        "shap": -0.1883
+        "shap": -0.1534
+      }
+    ]
+  },
+  "SNDK": {
+    "percentile": 9.0,
+    "market_rank": "153/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5928,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.536
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1861
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.1155
+      }
+    ]
+  },
+  "ORLY": {
+    "percentile": 8.4,
+    "market_rank": "154/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5936,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2294
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1865
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1673
+      }
+    ]
+  },
+  "DXCM": {
+    "percentile": 7.8,
+    "market_rank": "155/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.5949,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1893
+      },
+      {
+        "factor": "VMA20",
+        "direction": "bearish",
+        "shap": -0.1332
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.1107
+      }
+    ]
+  },
+  "NBIS": {
+    "percentile": 7.2,
+    "market_rank": "156/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.619,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.5309
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bullish",
+        "shap": 0.2124
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.21
+      }
+    ]
+  },
+  "JNJ": {
+    "percentile": 6.6,
+    "market_rank": "157/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.647,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2136
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2101
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1373
+      }
+    ]
+  },
+  "KDP": {
+    "percentile": 6.0,
+    "market_rank": "158/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.6729,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2277
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1822
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.1549
+      }
+    ]
+  },
+  "AMAT": {
+    "percentile": 5.4,
+    "market_rank": "159/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.7032,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.3081
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1073
+      },
+      {
+        "factor": "KLEN",
+        "direction": "bearish",
+        "shap": -0.0759
+      }
+    ]
+  },
+  "ADSK": {
+    "percentile": 4.8,
+    "market_rank": "160/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.7372,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.3091
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.2549
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.2398
+      }
+    ]
+  },
+  "PFE": {
+    "percentile": 4.2,
+    "market_rank": "161/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.7469,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.2021
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.202
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1977
+      }
+    ]
+  },
+  "LRCX": {
+    "percentile": 3.6,
+    "market_rank": "162/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.7664,
+    "top_factors": [
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.3539
+      },
+      {
+        "factor": "STD20",
+        "direction": "bearish",
+        "shap": -0.1142
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.066
+      }
+    ]
+  },
+  "ROST": {
+    "percentile": 3.0,
+    "market_rank": "163/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.7975,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2501
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1918
+      },
+      {
+        "factor": "ROC60",
+        "direction": "bearish",
+        "shap": -0.1419
+      }
+    ]
+  },
+  "BMY": {
+    "percentile": 2.4,
+    "market_rank": "164/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.863,
+    "top_factors": [
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.2211
+      },
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.2143
+      },
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2094
+      }
+    ]
+  },
+  "ADBE": {
+    "percentile": 1.8,
+    "market_rank": "165/168",
+    "date": "2026-12-21",
+    "alpha_score": -0.9772,
+    "top_factors": [
+      {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.2363
+      },
+      {
+        "factor": "RSV20",
+        "direction": "bearish",
+        "shap": -0.1937
+      },
+      {
+        "factor": "CORR20",
+        "direction": "bearish",
+        "shap": -0.1935
       }
     ]
   },
   "NOW": {
     "percentile": 1.2,
-    "market_rank": "165/167",
-    "date": "2026-12-17",
-    "alpha_score": -1.1726,
+    "market_rank": "166/168",
+    "date": "2026-12-21",
+    "alpha_score": -1.2174,
     "top_factors": [
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.4049
+        "shap": -0.38
       },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.2856
+        "shap": -0.2881
       },
       {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.1864
+        "shap": -0.219
       }
     ]
   },
   "CRM": {
     "percentile": 0.6,
-    "market_rank": "166/167",
-    "date": "2026-12-17",
-    "alpha_score": -1.2458,
+    "market_rank": "167/168",
+    "date": "2026-12-21",
+    "alpha_score": -1.5136,
     "top_factors": [
+      {
+        "factor": "MA20",
+        "direction": "bearish",
+        "shap": -0.3453
+      },
       {
         "factor": "ROC20",
         "direction": "bearish",
-        "shap": -0.36
+        "shap": -0.3412
       },
       {
         "factor": "ROC60",
         "direction": "bearish",
-        "shap": -0.2951
-      },
-      {
-        "factor": "MA20",
-        "direction": "bearish",
-        "shap": -0.2716
+        "shap": -0.2991
       }
     ]
   },
   "MSTR": {
     "percentile": 0.0,
-    "market_rank": "167/167",
-    "date": "2026-12-17",
-    "alpha_score": -2.0537,
+    "market_rank": "168/168",
+    "date": "2026-12-21",
+    "alpha_score": -2.1227,
     "top_factors": [
-      {
-        "factor": "ROC20",
-        "direction": "bearish",
-        "shap": -0.66
-      },
       {
         "factor": "ROC60",
         "direction": "bearish",
         "shap": -0.54
       },
       {
+        "factor": "ROC20",
+        "direction": "bearish",
+        "shap": -0.5218
+      },
+      {
         "factor": "MA20",
         "direction": "bearish",
-        "shap": -0.409
+        "shap": -0.4349
       }
     ]
   }
