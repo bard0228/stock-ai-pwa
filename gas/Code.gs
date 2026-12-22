@@ -64,7 +64,7 @@ function _cancelTask(taskId) {
     const list = Array.isArray(qData.queue) ? qData.queue : [];
     let found = false;
     for (let i = 0; i < list.length; i++) {
-      if (String(list[i].id) === String(taskId) && list[i].status === 'queued') {
+      if (String(list[i].id) === String(taskId) && (list[i].status === 'queued' || list[i].status === 'analyzing')) {
         list[i].status = 'cancelled';
         found = true;
       }
@@ -171,11 +171,15 @@ function _enqueueTask(stockRaw, forceRebuild, opts) {
       status: 'queued',
       created_at: nowIso
     };
-    const dispatchRes = _triggerGitHubAnalysis(task);
-    if (dispatchRes.dispatched) {
-      task.status = 'analyzing';
-    }
     const list = Array.isArray(qData.queue) ? qData.queue : [];
+    const hasActive = list.some(function (t) { return t && t.status === 'analyzing'; });
+    let dispatchRes = { dispatched: false, reason: 'queued_behind_active' };
+    if (!hasActive) {
+      dispatchRes = _triggerGitHubAnalysis(task);
+      if (dispatchRes.dispatched) {
+        task.status = 'analyzing';
+      }
+    }
     list.push(task);
     qData.queue = list.slice(-100);
     qData.updated_at = nowIso;
