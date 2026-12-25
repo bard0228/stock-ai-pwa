@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-25T02:43:52+00:00",
+  "updated_at": "2026-12-25T14:16:18+00:00",
   "markets": {
     "TW": {
       "trade_date": "2026-12-24",
       "universe_total": 154,
-      "eligible_count": 138,
-      "updated_at": "2026-12-24T14:20:11+00:00",
+      "eligible_count": 137,
+      "updated_at": "2026-12-25T14:16:18+00:00",
       "top10": [
         {
           "rank": 1,
@@ -15,7 +15,7 @@
           "close": 394.5,
           "chg_1d_pct": 4.09,
           "percentile": 100.0,
-          "alpha_score": 1.7413,
+          "alpha_score": 1.7407,
           "roc20_pct": 42.68,
           "roc60_pct": 17.59,
           "is_etf": false
@@ -28,7 +28,7 @@
           "close": 278.5,
           "chg_1d_pct": -1.24,
           "percentile": 99.3,
-          "alpha_score": 1.5628,
+          "alpha_score": 1.5634,
           "roc20_pct": 44.3,
           "roc60_pct": 19.78,
           "is_etf": false
@@ -41,7 +41,7 @@
           "close": 75.1,
           "chg_1d_pct": 2.88,
           "percentile": 98.5,
-          "alpha_score": 1.5116,
+          "alpha_score": 1.511,
           "roc20_pct": 26.01,
           "roc60_pct": -4.82,
           "is_etf": false
@@ -54,7 +54,7 @@
           "close": 297.5,
           "chg_1d_pct": 2.06,
           "percentile": 97.8,
-          "alpha_score": 1.502,
+          "alpha_score": 1.4996,
           "roc20_pct": 25.53,
           "roc60_pct": 4.02,
           "is_etf": false
@@ -67,7 +67,7 @@
           "close": 214.5,
           "chg_1d_pct": 8.33,
           "percentile": 97.1,
-          "alpha_score": 1.4456,
+          "alpha_score": 1.4442,
           "roc20_pct": 27.3,
           "roc60_pct": 3.37,
           "is_etf": false
@@ -79,8 +79,8 @@
           "name": "藥華藥",
           "close": 1440.0,
           "chg_1d_pct": -0.35,
-          "percentile": 96.4,
-          "alpha_score": 1.4257,
+          "percentile": 96.3,
+          "alpha_score": 1.4214,
           "roc20_pct": 22.55,
           "roc60_pct": 20.5,
           "is_etf": false
@@ -93,7 +93,7 @@
           "close": 807.0,
           "chg_1d_pct": -0.74,
           "percentile": 95.6,
-          "alpha_score": 1.395,
+          "alpha_score": 1.3927,
           "roc20_pct": 37.01,
           "roc60_pct": 10.55,
           "is_etf": false
@@ -106,7 +106,7 @@
           "close": 122.5,
           "chg_1d_pct": -0.41,
           "percentile": 94.9,
-          "alpha_score": 1.3408,
+          "alpha_score": 1.3407,
           "roc20_pct": 21.89,
           "roc60_pct": 4.7,
           "is_etf": false
@@ -118,8 +118,8 @@
           "name": "達發",
           "close": 871.0,
           "chg_1d_pct": -3.65,
-          "percentile": 94.2,
-          "alpha_score": 1.1779,
+          "percentile": 94.1,
+          "alpha_score": 1.1746,
           "roc20_pct": 30.98,
           "roc60_pct": 7.0,
           "is_etf": false
@@ -132,7 +132,7 @@
           "close": 94.7,
           "chg_1d_pct": 8.23,
           "percentile": 93.4,
-          "alpha_score": 1.1401,
+          "alpha_score": 1.1396,
           "roc20_pct": 20.95,
           "roc60_pct": -17.65,
           "is_etf": false
